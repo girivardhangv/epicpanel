@@ -740,7 +740,15 @@ const bwLogrotateConfPath = "/etc/logrotate.d/epicpanel-bandwidth"
 // quoted user agent lets the accountant exclude platform self-traffic
 // (EpicPanel- UA). No customer input can reach this format or its
 // variables: it lives in a root-owned platform file.
-const bwAccountingLogFormat = `log_format epicpanel_bandwidth '$epicpanel_site_id $time_iso8601 $request_length $bytes_sent "$http_user_agent"';`
+// The map registers $epicpanel_site_id globally in the http{} context with a
+// fallback value of "-". Without this, nginx -t on a fresh node (before any
+// site vhost with `set $epicpanel_site_id` is enabled) fails validation with:
+//   unknown "epicpanel_site_id" variable
+const bwAccountingLogFormat = `map "" $epicpanel_site_id {
+	default "-";
+}
+
+log_format epicpanel_bandwidth '$epicpanel_site_id $time_iso8601 $request_length $bytes_sent "$http_user_agent"';`
 
 // ensureBandwidthAccountingConfAt converges the platform accounting
 // configuration at injectable paths (production defaults via

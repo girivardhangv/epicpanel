@@ -2277,3 +2277,13 @@ Session 2026-09-30 — release v0.5.20 (try_files fix) + drift audit (WIP parked
   and the provision job didn't reappear after draining it (check OnJobFinished
   chain / ListPendingForRuntime status). Build+vet green; site_config assertions
   green. Resume: git stash pop.
+
+Session 2026-10-24 — release v0.5.21 (nginx validation unknown epicpanel_site_id fix):
+- Fixed fresh node nginx -t failure: on nodes before any site is enabled in sites-enabled,
+  nginx -t failed with `unknown "epicpanel_site_id" variable` because the global bandwidth
+  accounting config defined `log_format epicpanel_bandwidth '$epicpanel_site_id ...'` without
+  registering `$epicpanel_site_id` in the http context.
+- Fix: declared `map "" $epicpanel_site_id { default "-"; }` in bwAccountingLogFormat
+  so the variable is always globally registered and defaulted to "-" for requests not
+  overridden by site vhosts.
+- Added regression test TestNginxTIntegrationFreshNodeWithoutEnabledVhosts in nginx_t_integration_test.go.

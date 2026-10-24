@@ -88,7 +88,8 @@ func TestNginxTIntegrationSiteConfig(t *testing.T) {
 	}
 	mainConf := "worker_processes 1;\nevents {}\nerror_log " + filepath.Join(logsDir, "error.log") +
 		";\npid " + filepath.Join(tmp, "nginx.pid") +
-		";\nhttp {\n\tinclude " + filepath.Join(tmp, "bw.conf") +
+		";\nhttp {\n\taccess_log " + filepath.Join(logsDir, "access.log") +
+		";\n\tinclude " + filepath.Join(tmp, "bw.conf") +
 		";\n\tinclude " + vhostPath + ";\n}\n"
 	mainPath := filepath.Join(confDir, "nginx.conf")
 	if err := os.WriteFile(mainPath, []byte(mainConf), 0o644); err != nil {
@@ -116,5 +117,53 @@ func TestNginxTIntegrationSiteConfig(t *testing.T) {
 	out2, err2 := cmd2.CombinedOutput()
 	if err2 == nil {
 		t.Fatalf("nginx -t accepted a vhost with an injected listen directive:\n%s", out2)
+	}
+}
+
+// TestNginxTIntegrationFreshNodeWithoutEnabledVhosts reproduces the deadlock
+// where a fresh node has converged the platform accounting log_format, but no
+// site has been enabled yet into sites-enabled. Nginx -t must NOT fail with
+// `unknown "epicpanel_site_id" variable`.
+func TestNginxTIntegrationFreshNodeWithoutEnabledVhosts(t *testing.T) {
+	if _, err := exec.LookPath("nginx"); err != nil {
+		t.Skip("nginx binary not available")
+	}
+	tmp := t.TempDir()
+	confDir := filepath.Join(tmp, "conf")
+	logsDir := filepath.Join(tmp, "logs")
+	for _, d := range []string{confDir, logsDir} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// Converged bw.conf with map definition
+	if err := os.WriteFile(filepath.Join(tmp, "bw.conf"), []byte(bwAccountingLogFormat+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	// Default vhost only — NO site vhost with `set $epicpanel_site_id`
+	defaultVhost := filepath.Join(confDir, "default.conf")
+	if err := os.WriteFile(defaultVhost, []byte("server {\n\tlisten 18080;\n\tserver_name _;\n}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	mainConf := "worker_processes 1;\nevents {}\nerror_log " + filepath.Join(logsDir, "error.log") +
+		";\npid " + filepath.Join(tmp, "nginx.pid") +
+		";\nhttp {\n\taccess_log " + filepath.Join(logsDir, "access.log") +
+		";\n\tinclude " + filepath.Join(tmp, "bw.conf") +
+		";\n\tinclude " + defaultVhost + ";\n}\n"
+	mainPath := filepath.Join(confDir, "nginx.conf")
+	if err := os.WriteFile(mainPath, []byte(mainConf), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	cmd := exec.Command("nginx", "-t", "-p", tmp+"/", "-c", mainPath)
+	outBytes, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("nginx -t failed on fresh node without enabled vhosts: %v\n%s", err, outBytes)
+	}
+	if !strings.Contains(string(outBytes), "syntax is ok") {
+		t.Errorf("unexpected nginx -t output: %s", outBytes)
 	}
 }

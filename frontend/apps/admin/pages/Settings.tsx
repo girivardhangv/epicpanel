@@ -27,8 +27,10 @@ export function SettingsPage() {
     setErr('')
     setBusy(true)
     try {
-      await api.patch('/v1/settings/hostname', { hostname })
-      pushToast('success', 'Settings saved')
+      const r = await api.patch<{ https_requested?: boolean }>('/v1/settings/hostname', { hostname })
+      pushToast('success', r.https_requested
+        ? "Settings saved — Let's Encrypt certificate requested"
+        : 'Settings saved')
     } catch (ex: any) {
       setErr(ex.message ?? 'Save failed')
     } finally {
@@ -56,7 +58,7 @@ export function SettingsPage() {
           ) : (
             <>
               <ErrorNote message={err} />
-              <Field label="Panel hostname" hint="Must resolve to this server; agents and customers reach the panel here.">
+              <Field label="Panel hostname" hint="Must resolve to this server. Saving a DNS name also configures nginx and requests a free Let's Encrypt certificate.">
                 <input className="input" value={hostname} onChange={(e) => setHostname(e.target.value)} placeholder="panel.example.com" />
               </Field>
               <FormRow>

@@ -238,6 +238,15 @@ EOF
       warn "web bundle not found in this release channel — installing API-only"
     fi
   fi
+
+  # --- 3a-bis. Panel HTTPS helper --------------------------------------------
+  # Used by setup/admin hostname saves and by hand:
+  #   sudo epicpanel-https --domain panel.example.com
+  if curl -fsSL -o "$tmp/panel-https.sh" "$RAW_BASE/panel-https.sh" 2>/dev/null; then
+    install -m 0755 "$tmp/panel-https.sh" "$BIN_DIR/epicpanel-https"
+  else
+    warn "panel HTTPS helper missing from this channel — automatic Let's Encrypt is unavailable"
+  fi
   rm -rf "$tmp"
 
   # --- 3b. One-command updater -----------------------------------------------
@@ -341,14 +350,33 @@ EOF
 
   IP="$(curl -fsS --max-time 4 https://api.ipify.org 2>/dev/null || hostname -I | awk '{print $1}')"
 
+  # Existing panels: if a DNS hostname is already stored, (re)provision the
+  # nginx vhost + Let's Encrypt certificate after the upgrade. Detached so a
+  # slow apt/ACME round-trip never blocks the installer.
+  HTTPS_NOTE=""
+  PANEL_HOST="$(sudo -u postgres psql -d "$DB_NAME" -tAc \
+    "SELECT value FROM system_settings WHERE key='panel_hostname'" 2>/dev/null | tr -d '[:space:]' || true)"
+  if [ -n "${PANEL_HOST:-}" ] && [ "$PANEL_HOST" != "localhost" ] \
+     && [[ "$PANEL_HOST" == *.* ]] && [[ ! "$PANEL_HOST" =~ ^[0-9.]+$ ]] \
+     && [ -x "$BIN_DIR/epicpanel-https" ]; then
+    if systemd-run --quiet --collect --unit=epicpanel-panel-https \
+         "$BIN_DIR/epicpanel-https" --domain "$PANEL_HOST" 2>/dev/null; then
+      HTTPS_NOTE="   HTTPS: nginx + Let's Encrypt provisioning started for $PANEL_HOST"
+    else
+      HTTPS_NOTE="   HTTPS: set up with  sudo epicpanel-https --domain $PANEL_HOST"
+    fi
+  fi
+
   if [ -n "$SETUP_URL" ]; then
     SETUP_BLOCK="   One-time setup link (valid 1 hour, single use):
 
        $SETUP_URL
 
-   The wizard will: verify your hostname, then create your admin
-   account. Managed software (PHP, Node.js, etc.) is installed later
-   from the panel's Software page.
+   The wizard will: verify your hostname, create your admin account,
+   and (for a DNS hostname) automatically configure nginx + a free
+   Let's Encrypt HTTPS certificate. Ports 80 and 443 must be open.
+   Managed software (PHP, Node.js, etc.) is installed later from the
+   panel's Software page.
 
    Re-print the link later:
        sudo epicpanel-api setup-token
@@ -380,9 +408,13 @@ EOF
        http://$IP:8080
 
 $SETUP_BLOCK
+$HTTPS_NOTE
 
    Update the panel later:
        sudo epicpanel-update        (or re-run this script)
+
+   Panel HTTPS (nginx + Let's Encrypt, re-runnable):
+       sudo epicpanel-https --domain panel.example.com
 
    Manage services:
        systemctl {status|restart} epicpanel-api epicpanel-agent
@@ -454,7 +486,12 @@ do_uninstall() {
 
   log "Removing binaries, unit files and helper…"
   run rm -f "$BIN_DIR/epicpanel-api" "$BIN_DIR/epicpanel-agent" \
-            "$BIN_DIR/epicpanel-api.prev" "$BIN_DIR/epicpanel-agent.prev" "$UPDATE_HELPER"
+            "$BIN_DIR/epicpanel-api.prev" "$BIN_DIR/epicpanel-agent.prev" \
+            "$UPDATE_HELPER" "$BIN_DIR/epicpanel-https"
+  if [ -f /etc/nginx/conf.d/epicpanel.conf ]; then
+    run rm -f /etc/nginx/conf.d/epicpanel.conf
+    [ "$DRY" = 1 ] || systemctl reload nginx 2>/dev/null || true
+  fi
   run rm -f /etc/systemd/system/epicpanel-api.service /etc/systemd/system/epicpanel-agent.service
   run rm -f /etc/tmpfiles.d/epicpanel-fpm.conf
   run systemctl daemon-reload

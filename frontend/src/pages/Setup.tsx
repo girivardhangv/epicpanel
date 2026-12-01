@@ -27,6 +27,7 @@ export function SetupPage() {
   const [step, setStep] = useState(0) // 0 welcome, 1 hostname, 2 admin, 3 done
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
+  const [httpsRequested, setHttpsRequested] = useState(false)
 
   // hostname step
   const [hostname, setHostname] = useState('')
@@ -76,13 +77,14 @@ export function SetupPage() {
     }
     setBusy(true)
     try {
-      await api.post('/v1/setup', {
+      const r = await api.post<{ https_requested?: boolean }>('/v1/setup', {
         token,
         hostname: hostname.trim().toLowerCase(),
         email: admin.email,
         password: admin.password,
         name: admin.name,
       })
+      setHttpsRequested(!!r.https_requested)
       setStep(3)
     } catch (ex: any) {
       setErr(ex.message)
@@ -140,7 +142,7 @@ export function SetupPage() {
                 Your server is prepared. The next steps will:
               </p>
               <ol className="space-y-2.5 text-[13.5px] text-ink">
-                <li className="flex items-start gap-2.5"><Num n={1} /> Verify that your panel hostname points to this server.</li>
+                <li className="flex items-start gap-2.5"><Num n={1} /> Verify that your panel hostname points to this server — HTTPS is set up automatically.</li>
                 <li className="flex items-start gap-2.5"><Num n={2} /> Create your administrator account with your secure one-time link.</li>
               </ol>
               <button className="btn-brand w-full justify-center py-2.5" onClick={() => setStep(1)}>
@@ -164,6 +166,9 @@ export function SetupPage() {
                   </button>
                 </div>
               </Field>
+              {hostname.trim().toLowerCase().includes('.') && !/^\d+(\.\d+)*$/.test(hostname.trim()) && (
+                <Note tone="ok"><ShieldCheck size={14} /> A free Let's Encrypt HTTPS certificate will be requested for this hostname automatically after setup.</Note>
+              )}
 
               {dns === 'ip' && (
                 <Note tone="ok"><ShieldCheck size={14} /> {dnsDetail.note}</Note>
@@ -217,6 +222,17 @@ export function SetupPage() {
                 <div className="text-[16px] font-extrabold text-ink">EpicPanel is ready.</div>
                 <p className="mt-1 text-[13px] text-sub">Log in with the admin account you just created to start hosting.</p>
               </div>
+              {httpsRequested && (
+                <Note tone="ok">
+                  <ShieldCheck size={14} />
+                  <span>
+                    Requesting a free Let's Encrypt certificate for <b>{hostname.trim().toLowerCase()}</b> in the
+                    background. It is usually ready in under a minute — then open{' '}
+                    <b>https://{hostname.trim().toLowerCase()}</b>. If not, open a terminal and run{' '}
+                    <code className="font-mono">sudo epicpanel-https --domain {hostname.trim().toLowerCase()}</code>.
+                  </span>
+                </Note>
+              )}
               <button className="btn-brand w-full justify-center py-2.5" onClick={() => navigate('/login', { replace: true })}>
                 Go to Login <ArrowRight size={16} />
               </button>

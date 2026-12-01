@@ -107,3 +107,16 @@ Users update simply by running `sudo epicpanel-update`.
 Point an A record at the VPS for the panel hostname you'll verify in setup
 (e.g. `panel.example.com`). The setup wizard checks it. For customer sites,
 customers point their domains at the VPS IP (or a wildcard `*.example.com`).
+
+When setup completes with a DNS hostname, the panel automatically writes an
+nginx vhost and requests a free Let's Encrypt certificate (ports 80 and 443
+must be reachable; open them in your cloud security group). The same helper is
+available on the box for re-runs or for panels set up before this feature:
+
+```bash
+sudo epicpanel-https --domain panel.example.com
+# optional: --email ops@example.com   (certificate expiry notices)
+```
+
+It is safe to re-run: the certificate is reused until it is due for renewal.
+Until issuance succeeds the panel remains reachable over HTTP.

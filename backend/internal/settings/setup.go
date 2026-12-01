@@ -10,6 +10,8 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"os"
+	"os/exec"
 	"regexp"
 	"strings"
 	"time"
@@ -67,6 +69,70 @@ func (h *SetupHandler) consumeSetupToken(ctx context.Context, raw string) bool {
 		WHERE token_hash = $1 AND used_at IS NULL AND expires_at > now()
 	`, hashToken(raw))
 	return err == nil && tag.RowsAffected() == 1
+}
+
+// panelHTTPSHelper is installed by install.sh. It writes the nginx vhost and
+// requests the Let's Encrypt certificate.
+const panelHTTPSHelper = "/usr/local/bin/epicpanel-https"
+
+// needsPanelTLS reports whether a hostname can get a public certificate:
+// a DNS name with at least one dot, not localhost and not a bare IP.
+func needsPanelTLS(hostname string) bool {
+	h := strings.ToLower(strings.TrimSpace(hostname))
+	if h == "" || h == "localhost" || !strings.Contains(h, ".") {
+		return false
+	}
+	return net.ParseIP(h) == nil
+}
+
+// requestPanelHTTPS provisions nginx + Let's Encrypt for the panel hostname
+// in the background. Certificate issuance can take minutes (apt install,
+// ACME round-trips), far longer than the API's write timeout, so this must
+// never run inside the request. A transient systemd unit keeps it alive even
+// if the API restarts; a detached process is the fallback.
+func requestPanelHTTPS(hostname string) bool {
+	hostname = strings.ToLower(strings.TrimSpace(hostname))
+	if !needsPanelTLS(hostname) {
+		return false
+	}
+	helper, err := exec.LookPath("epicpanel-https")
+	if err != nil {
+		if _, statErr := os.Stat(panelHTTPSHelper); statErr != nil {
+			slog.Warn("panel HTTPS helper not installed; skipping certificate", "hostname", hostname)
+			return false
+		}
+		helper = panelHTTPSHelper
+	}
+
+	if _, err := exec.LookPath("systemd-run"); err == nil {
+		// One provisioning run at a time; a second save while it is active is
+		// already handled by the running unit.
+		if err := exec.Command("systemctl", "is-active", "--quiet", "epicpanel-panel-https").Run(); err == nil {
+			return true
+		}
+		if err := exec.Command("systemd-run", "--quiet", "--collect",
+			"--unit=epicpanel-panel-https", helper, "--domain", hostname).Run(); err == nil {
+			slog.Info("panel HTTPS provisioning started", "hostname", hostname)
+			return true
+		} else {
+			slog.Warn("systemd-run could not start panel HTTPS provisioning", "hostname", hostname, "err", err)
+		}
+	}
+
+	logFile, logErr := os.OpenFile("/var/log/epicpanel-panel-https.log", os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
+	cmd := exec.Command(helper, "--domain", hostname)
+	if logErr == nil {
+		defer logFile.Close()
+		cmd.Stdout = logFile
+		cmd.Stderr = logFile
+	}
+	if err := cmd.Start(); err != nil {
+		slog.Warn("panel HTTPS provisioning could not start", "hostname", hostname, "err", err)
+		return false
+	}
+	_ = cmd.Process.Release()
+	slog.Info("panel HTTPS provisioning started (detached)", "hostname", hostname)
+	return true
 }
 
 // GET /v1/setup/status — public (no auth). Reports whether setup is needed.
@@ -271,10 +337,13 @@ func (h *SetupHandler) Complete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	httpsRequested := requestPanelHTTPS(req.Hostname)
+
 	httpapi.WriteJSON(w, http.StatusCreated, map[string]any{
-		"hostname": req.Hostname,
-		"email":    req.Email,
-		"note":     "setup complete; you can now log in",
+		"hostname":        req.Hostname,
+		"email":           req.Email,
+		"note":            "setup complete; you can now log in",
+		"https_requested": httpsRequested,
 	})
 }
 
@@ -374,7 +443,8 @@ func (h *SetupHandler) SetHostname(w http.ResponseWriter, r *http.Request) {
 		httpapi.RespondError(w, httpapi.ErrInternal(err))
 		return
 	}
-	httpapi.WriteJSON(w, http.StatusOK, map[string]any{"hostname": req.Hostname})
+	httpsRequested := requestPanelHTTPS(req.Hostname)
+	httpapi.WriteJSON(w, http.StatusOK, map[string]any{"hostname": req.Hostname, "https_requested": httpsRequested})
 }
 
 // validateHostname enforces RFC 1123 hostname syntax (letters, digits,

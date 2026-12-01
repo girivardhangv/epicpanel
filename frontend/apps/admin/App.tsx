@@ -9,6 +9,7 @@ import { AuthProvider, useAuth, useMetrics, seedFrames, normalizeBatch } from '@
 import { AppSidebar, Toaster, FreshnessBadge } from '@epicpanel/ui'
 import type { SidebarGroup } from '@epicpanel/ui'
 import { adminview } from './adminview'
+import { AdminInstallationsProvider } from './installations'
 import { RouteFallback, ScreenFallback } from './loading'
 
 // Login is the cold path for every admin session — keep it eager so the
@@ -150,6 +151,7 @@ function Shell() {
   const ageMs = newest ? Date.now() - new Date(newest.collected_at).getTime() : 0
 
   return (
+    <AdminInstallationsProvider>
     <div className="min-h-screen bg-app">
       <AppSidebar
         groups={NAV}
@@ -182,6 +184,7 @@ function Shell() {
       <Toaster />
       {!user && <Navigate to="/login" replace />}
     </div>
+    </AdminInstallationsProvider>
   )
 }
 

@@ -25,5 +25,9 @@ export type { CommandResult, CommandResultsProvider } from './CommandPalette'
 
 export { Modal, ConfirmDialog } from '@epicpanel/forms'
 
+/* Installation progress UX — shared by the platform and admin apps so the
+ * wizard, live progress, dock and history stay identical in both surfaces. */
+export * from './installations'
+
 /** Legacy alias kept so the root monolith keeps compiling unchanged. */
 export { StatCard as MetricCard } from './cards'

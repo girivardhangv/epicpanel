@@ -8,6 +8,7 @@ import { Sidebar, filterNavForUser } from '@/components/Sidebar'
 import { Header } from '@/components/Header'
 import { api } from '@/lib/api'
 import { Field, ErrorNote } from '@/components/ui'
+import { PlatformInstallationsProvider } from '@/installations'
 import type { Alert } from '@/lib/types'
 
 /* Route-level code splitting: every page is a lazy chunk, so the entry bundle
@@ -175,6 +176,7 @@ function Guarded() {
     return <CreateOrganizationScreen hasOrgs={orgs.length > 0} onCreate={createOrg} />
   }
   return (
+    <PlatformInstallationsProvider>
     <Shell>
       {/* Page crashes stay inside the content area (shell keeps working);
           Suspense shows the branded page skeleton while the chunk loads. */}
@@ -208,6 +210,7 @@ function Guarded() {
         </Suspense>
       </ErrorBoundary>
     </Shell>
+    </PlatformInstallationsProvider>
   )
 }
 

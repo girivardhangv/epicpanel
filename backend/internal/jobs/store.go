@@ -82,6 +82,7 @@ type Job struct {
 	LeaseExpiresAt *time.Time      `json:"lease_expires_at,omitempty"`
 	FinishedAt     *time.Time      `json:"finished_at,omitempty"`
 	CreatedAt      time.Time       `json:"created_at"`
+	UpdatedAt      time.Time       `json:"updated_at"`
 }
 
 type Store struct {
@@ -159,7 +160,7 @@ func (s *Store) EnqueueIdempotent(ctx context.Context, serverID uuid.UUID, websi
 	return scanRow(row)
 }
 
-const jobCols = `id, server_id, website_id, type, status, payload, result, error, progress, progress_step, attempts, max_attempts, idempotency_key, claimed_at, lease_expires_at, finished_at, created_at`
+const jobCols = `id, server_id, website_id, type, status, payload, result, error, progress, progress_step, attempts, max_attempts, idempotency_key, claimed_at, lease_expires_at, finished_at, created_at, updated_at`
 
 // ClaimNext atomically claims the oldest pending, visible job for the given
 // server. Uses FOR UPDATE SKIP LOCKED so multiple agents (or a retry storm)
@@ -265,7 +266,7 @@ func (s *Store) ReapExpiredLeases(ctx context.Context) ([]*Job, error) {
 
 func (s *Store) GetByID(ctx context.Context, jobID uuid.UUID) (*Job, error) {
 	row := s.Pool.QueryRow(ctx, `
-		SELECT id, server_id, website_id, type, status, payload, result, error, progress, progress_step, attempts, max_attempts, idempotency_key, claimed_at, lease_expires_at, finished_at, created_at
+		SELECT id, server_id, website_id, type, status, payload, result, error, progress, progress_step, attempts, max_attempts, idempotency_key, claimed_at, lease_expires_at, finished_at, created_at, updated_at
 		FROM jobs WHERE id = $1
 	`, jobID)
 	job, err := scanRow(row)
@@ -280,7 +281,7 @@ func (s *Store) ListForWebsite(ctx context.Context, websiteID uuid.UUID, limit i
 		limit = 20
 	}
 	rows, err := s.Pool.Query(ctx, `
-		SELECT id, server_id, website_id, type, status, payload, result, error, progress, progress_step, attempts, max_attempts, idempotency_key, claimed_at, lease_expires_at, finished_at, created_at
+		SELECT id, server_id, website_id, type, status, payload, result, error, progress, progress_step, attempts, max_attempts, idempotency_key, claimed_at, lease_expires_at, finished_at, created_at, updated_at
 		FROM jobs WHERE website_id = $1
 		ORDER BY created_at DESC
 		LIMIT $2
@@ -325,7 +326,7 @@ func scanRow(row pgx.Row) (*Job, error) {
 	var j Job
 	err := row.Scan(&j.ID, &j.ServerID, &j.WebsiteID, &j.Type, &j.Status, &j.Payload, &j.Result,
 		&j.Error, &j.Progress, &j.ProgressStep, &j.Attempts, &j.MaxAttempts, &j.IdempotencyKey,
-		&j.ClaimedAt, &j.LeaseExpiresAt, &j.FinishedAt, &j.CreatedAt)
+		&j.ClaimedAt, &j.LeaseExpiresAt, &j.FinishedAt, &j.CreatedAt, &j.UpdatedAt)
 	if err != nil {
 		return nil, err
 	}
@@ -384,7 +385,7 @@ func (s *Store) ListRecentForServer(ctx context.Context, serverID uuid.UUID, typ
 		limit = 30
 	}
 	query := `
-		SELECT id, server_id, website_id, type, status, payload, result, error, progress, progress_step, attempts, max_attempts, idempotency_key, claimed_at, lease_expires_at, finished_at, created_at
+		SELECT id, server_id, website_id, type, status, payload, result, error, progress, progress_step, attempts, max_attempts, idempotency_key, claimed_at, lease_expires_at, finished_at, created_at, updated_at
 		FROM jobs WHERE server_id = $1`
 	args := []any{serverID}
 	if len(types) > 0 {

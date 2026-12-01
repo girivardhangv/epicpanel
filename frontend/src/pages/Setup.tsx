@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
-  Globe, ShieldCheck, ShieldAlert, ArrowRight, ArrowLeft, Check, Package,
-  Loader2, PartyPopper, Server, Cpu, Database as DbIcon, Layers,
+  Globe, ShieldCheck, ShieldAlert, ArrowRight, ArrowLeft, Check,
+  Loader2, PartyPopper,
 } from 'lucide-react'
 import { api } from '@/lib/api'
 import { Field, ErrorNote } from '@/components/ui'
@@ -16,44 +16,6 @@ interface SetupStatus {
   token_valid?: boolean
 }
 
-interface CatalogItem {
-  type: string
-  label: string
-  description: string
-  versions: string[]
-  recommended: boolean
-}
-
-interface SetupJob {
-  id: string
-  type: string
-  status: string
-  progress: number
-  progress_step?: string
-  error?: string
-  payload?: any
-}
-
-const ICONS: Record<string, React.ReactNode> = {
-  php: <Layers size={18} />,
-  node: <Cpu size={18} />,
-  python: <Cpu size={18} />,
-  go: <Cpu size={18} />,
-  apache: <Server size={18} />,
-  openlitespeed: <Server size={18} />,
-  dbtools: <DbIcon size={18} />,
-}
-
-const DEFAULT_VERSIONS: Record<string, string> = {
-  php: '8.3', node: '22', python: '3.12', go: '1.22', apache: '2.4', openlitespeed: '1.8', dbtools: 'latest',
-}
-
-const TYPE_LABEL: Record<string, string> = {
-  install_runtime: 'Software',
-  install_database_tools: 'Database tools',
-  install_extension: 'PHP extension',
-}
-
 // --- page ------------------------------------------------------------------
 
 export function SetupPage() {
@@ -62,14 +24,9 @@ export function SetupPage() {
   const token = params.get('token') ?? ''
 
   const [status, setStatus] = useState<SetupStatus | null>(null)
-  const [step, setStep] = useState(0) // 0 welcome, 1 software, 2 hostname, 3 admin, 4 done
+  const [step, setStep] = useState(0) // 0 welcome, 1 hostname, 2 admin, 3 done
   const [err, setErr] = useState('')
   const [busy, setBusy] = useState(false)
-
-  // software step
-  const [catalog, setCatalog] = useState<CatalogItem[]>([])
-  const [selected, setSelected] = useState<Record<string, string>>({})
-  const [jobs, setJobs] = useState<SetupJob[]>([])
 
   // hostname step
   const [hostname, setHostname] = useState('')
@@ -87,48 +44,6 @@ export function SetupPage() {
       })
       .catch(() => setStatus({ setup_completed: false }))
   }, [token, navigate]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  // poll install jobs while the software step is active
-  const pollJobs = useCallback(async () => {
-    if (!token) return
-    try {
-      const r = await api.get<{ jobs: SetupJob[] }>(`/v1/setup/jobs?token=${encodeURIComponent(token)}`)
-      setJobs(r.jobs ?? [])
-    } catch { /* transient */ }
-  }, [token])
-
-  useEffect(() => {
-    if (step !== 1 || !token) return
-    void pollJobs()
-    const t = setInterval(() => void pollJobs(), 2500)
-    return () => clearInterval(t)
-  }, [step, token, pollJobs])
-
-  const installJobs = useMemo(() => jobs.filter((j) => j.type === 'install_runtime' || j.type === 'install_database_tools'), [jobs])
-  const anyActive = installJobs.some((j) => j.status === 'pending' || j.status === 'running')
-  const anyFailed = installJobs.some((j) => j.status === 'failed')
-
-  const startSoftware = async () => {
-    setErr('')
-    if (!token) {
-      setErr('Setup link is missing its token — open the exact link printed by the installer.')
-      return
-    }
-    const items = Object.entries(selected).map(([type, version]) => ({ type, version }))
-    if (items.length === 0) {
-      setStep(2)
-      return
-    }
-    setBusy(true)
-    try {
-      await api.post('/v1/setup/software', { token, items })
-      setTimeout(() => void pollJobs(), 800)
-    } catch (ex: any) {
-      setErr(ex.message ?? 'Failed to start installation')
-    } finally {
-      setBusy(false)
-    }
-  }
 
   const checkDns = async () => {
     const h = hostname.trim().toLowerCase()
@@ -168,7 +83,7 @@ export function SetupPage() {
         password: admin.password,
         name: admin.name,
       })
-      setStep(4)
+      setStep(3)
     } catch (ex: any) {
       setErr(ex.message)
     } finally {
@@ -212,7 +127,7 @@ export function SetupPage() {
         <div className="card p-7">
           <ErrorNote message={err} />
 
-          {noToken && step < 4 && (
+          {noToken && step < 3 && (
             <div className="mb-5 rounded border border-[#ffe8b1] bg-warn-soft px-4 py-3 text-[13px] text-warn">
               <b>No setup token in this link.</b> For security, first-time setup requires the one-time link printed by the
               installer on your server. Run <code className="rounded bg-danger-soft px-1.5 py-0.5 font-mono text-[12px]">sudo epicpanel-api setup-token</code> and open the URL it prints.
@@ -225,9 +140,8 @@ export function SetupPage() {
                 Your server is prepared. The next steps will:
               </p>
               <ol className="space-y-2.5 text-[13.5px] text-ink">
-                <li className="flex items-start gap-2.5"><Num n={1} /> Install the software you need — PHP, Node.js, Python, Go, web servers and database tools — as managed packages.</li>
-                <li className="flex items-start gap-2.5"><Num n={2} /> Verify that your panel hostname points to this server.</li>
-                <li className="flex items-start gap-2.5"><Num n={3} /> Create your administrator account with your secure one-time link.</li>
+                <li className="flex items-start gap-2.5"><Num n={1} /> Verify that your panel hostname points to this server.</li>
+                <li className="flex items-start gap-2.5"><Num n={2} /> Create your administrator account with your secure one-time link.</li>
               </ol>
               <button className="btn-brand w-full justify-center py-2.5" onClick={() => setStep(1)}>
                 Get Started <ArrowRight size={16} />
@@ -236,101 +150,6 @@ export function SetupPage() {
           )}
 
           {step === 1 && (
-            <div className="space-y-5">
-              <div className="grid grid-cols-1 gap-2.5">
-                {catalog.map((item) => {
-                  const active = selected[item.type] !== undefined
-                  return (
-                    <label
-                      key={item.type}
-                      className={`flex cursor-pointer items-start gap-3 rounded border p-3.5 transition ${active ? 'border-brand bg-brand/[0.04]' : 'border-line hover:border-brand/40'}`}
-                    >
-                      <input
-                        type="checkbox"
-                        className="mt-1 accent-[color:var(--brand)]"
-                        checked={active}
-                        onChange={(e) => {
-                          setSelected((prev) => {
-                            const next = { ...prev }
-                            if (e.target.checked) next[item.type] = DEFAULT_VERSIONS[item.type] ?? 'latest'
-                            else delete next[item.type]
-                            return next
-                          })
-                        }}
-                      />
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                        {ICONS[item.type] ?? <Package size={18} />}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[14px] font-bold text-ink">{item.label}</span>
-                          {item.recommended && <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[10.5px] font-bold text-brand">RECOMMENDED</span>}
-                        </div>
-                        <div className="mt-0.5 text-xs text-sub">{item.description}</div>
-                        {active && item.versions.length > 1 && (
-                          <div className="mt-2 flex flex-wrap gap-1.5">
-                            {item.versions.map((v) => (
-                              <button
-                                key={v}
-                                type="button"
-                                onClick={(e) => { e.preventDefault(); setSelected((prev) => ({ ...prev, [item.type]: v })) }}
-                                className={`rounded px-2.5 py-1 text-[11.5px] font-bold transition ${selected[item.type] === v ? 'bg-brand text-white' : 'bg-surface-2 text-sub hover:text-ink'}`}
-                              >
-                                {v}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </label>
-                  )
-                })}
-              </div>
-
-              {installJobs.length > 0 && (
-                <div className="rounded-[12px] border border-line p-4">
-                  <div className="mb-2.5 flex items-center gap-2 text-[13px] font-bold text-ink">
-                    {anyActive ? <Loader2 size={14} className="animate-spin text-brand" /> : anyFailed ? <ShieldAlert size={14} className="text-danger" /> : <Check size={14} className="text-ok" />}
-                    Installation {anyActive ? 'in progress…' : anyFailed ? 'finished with errors' : 'complete'}
-                  </div>
-                  <div className="space-y-2.5">
-                    {installJobs.map((j) => {
-                      const label = j.payload?.type ? `${j.payload.type}${j.payload.version && j.payload.version !== 'latest' ? ' ' + j.payload.version : ''}` : TYPE_LABEL[j.type] ?? j.type
-                      const failed = j.status === 'failed'
-                      return (
-                        <div key={j.id}>
-                          <div className="flex items-center justify-between text-[12.5px]">
-                            <span className="font-semibold capitalize text-ink">{label}</span>
-                            <span className={failed ? 'text-danger' : j.status === 'success' ? 'text-ok' : 'text-muted'}>
-                              {j.status === 'running' || j.status === 'pending' ? `${j.progress}%` : j.status}
-                            </span>
-                          </div>
-                          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-app">
-                            <div
-                              className={`h-full rounded-full transition-all ${failed ? 'bg-danger' : 'bg-brand'}`}
-                              style={{ width: `${j.status === 'success' ? 100 : failed ? 100 : Math.max(4, j.progress)}%` }}
-                            />
-                          </div>
-                          <div className="mt-1 truncate text-[11.5px] text-muted">
-                            {failed ? j.error : j.progress_step || (j.status === 'success' ? 'Done' : 'Queued…')}
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-
-              <div className="flex gap-2">
-                <button className="btn-ghost flex-1 justify-center" onClick={() => setStep(0)}><ArrowLeft size={15} /> Back</button>
-                <button className="btn-brand flex-1 justify-center" onClick={startSoftware} disabled={busy}>
-                  {installJobs.length === 0 ? 'Install Selected' : anyActive ? 'Installing…' : 'Continue'} <ArrowRight size={16} />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {step === 2 && (
             <div className="space-y-5">
               <Field label="Panel hostname" hint="Where this panel will be reachable, e.g. panel.example.com. You can also leave it empty.">
                 <div className="flex gap-2">
@@ -363,15 +182,15 @@ export function SetupPage() {
               )}
 
               <div className="flex gap-2">
-                <button className="btn-ghost flex-1 justify-center" onClick={() => setStep(1)}><ArrowLeft size={15} /> Back</button>
-                <button className="btn-brand flex-1 justify-center" onClick={() => setStep(3)}>
+                <button className="btn-ghost flex-1 justify-center" onClick={() => setStep(0)}><ArrowLeft size={15} /> Back</button>
+                <button className="btn-brand flex-1 justify-center" onClick={() => setStep(2)}>
                   {dns === 'mismatch' || dns === 'error' ? 'Continue Anyway' : 'Continue'} <ArrowRight size={16} />
                 </button>
               </div>
             </div>
           )}
 
-          {step === 3 && (
+          {step === 2 && (
             <form onSubmit={(e) => { e.preventDefault(); void finishSetup() }} className="space-y-4">
               <Field label="Administrator name">
                 <input className="input" value={admin.name} onChange={(e) => setAdmin({ ...admin, name: e.target.value })} placeholder="Admin" />
@@ -383,7 +202,7 @@ export function SetupPage() {
                 <input className="input" type="password" required minLength={10} value={admin.password} onChange={(e) => setAdmin({ ...admin, password: e.target.value })} />
               </Field>
               <div className="flex gap-2">
-                <button type="button" className="btn-ghost flex-1 justify-center" onClick={() => setStep(2)}><ArrowLeft size={15} /> Back</button>
+                <button type="button" className="btn-ghost flex-1 justify-center" onClick={() => setStep(1)}><ArrowLeft size={15} /> Back</button>
                 <button className="btn-brand flex-1 justify-center" disabled={busy || noToken}>
                   {busy ? 'Creating…' : 'Create Admin Account'}
                 </button>
@@ -391,7 +210,7 @@ export function SetupPage() {
             </form>
           )}
 
-          {step === 4 && (
+          {step === 3 && (
             <div className="space-y-5 text-center">
               <div className="flex justify-center"><PartyPopper size={36} className="text-brand" /></div>
               <div>
@@ -411,7 +230,6 @@ export function SetupPage() {
 
 const STEPS = [
   { label: 'Welcome', subtitle: 'First-time setup — a few steps and your hosting control panel is live.' },
-  { label: 'Software', subtitle: 'Pick the managed software to install on this server.' },
   { label: 'Hostname', subtitle: 'Point a hostname at this server and we will verify it.' },
   { label: 'Admin', subtitle: 'Create your administrator account.' },
   { label: 'Done', subtitle: 'Setup complete.' },
@@ -420,7 +238,7 @@ const STEPS = [
 function StepBar({ step }: { step: number }) {
   return (
     <div className="mb-6 flex items-center justify-center gap-1.5">
-      {STEPS.slice(0, 4).map((s, i) => (
+      {STEPS.map((s, i) => (
         <div key={s.label} className="flex items-center gap-1.5">
           <div
             className={`flex h-7 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-bold transition ${
@@ -430,7 +248,7 @@ function StepBar({ step }: { step: number }) {
             {i < step ? <Check size={12} /> : <span>{i + 1}</span>}
             {s.label}
           </div>
-          {i < 3 && <div className={`h-0.5 w-4 rounded ${i < step ? 'bg-brand' : 'bg-line'}`} />}
+          {i < STEPS.length - 1 && <div className={`h-0.5 w-4 rounded ${i < step ? 'bg-brand' : 'bg-line'}`} />}
         </div>
       ))}
     </div>

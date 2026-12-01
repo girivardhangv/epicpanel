@@ -23,8 +23,9 @@ What it does: installs PostgreSQL + nginx, creates the `epicpanel` DB role
 (random password in `/opt/epicpanel/db_password`), installs the two binaries
 (`epicpanel-api`, `epicpanel-agent`) as systemd services, runs migrations,
 enrolls the local agent, and prints a **one-time setup link** (valid 1 h).
-Open it in the browser to become the admin (install required software, verify
-hostname, create the admin account).
+Open it in the browser to become the admin (verify the hostname, then create
+the admin account). Managed software (PHP, Node.js, etc.) is installed later
+from the panel's Software page.
 
 If the link does not open, a firewall is blocking 8080 — the installer
 opens ufw itself; cloud security groups must be allowed by hand

@@ -207,6 +207,7 @@ var phase12Routes = []string{
 	"POST /v1/auth/mfa/setup",
 	"POST /v1/auth/mfa/verify",
 	"POST /v1/auth/register",
+	"POST /v1/internal/agent-bootstrap",
 	"POST /v1/billing/webhook/{provider}",
 	"POST /v1/organizations",
 	"POST /v1/organizations/{org_id}/api-tokens",

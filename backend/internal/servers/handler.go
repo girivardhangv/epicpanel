@@ -51,6 +51,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("PATCH /v1/organizations/{org_id}/servers/{server_id}/maintenance", h.requirePlatformAdmin(h.SetMaintenance))
 	mux.HandleFunc("POST /v1/organizations/{org_id}/servers/{server_id}/database-tools", h.requirePlatformAdmin(h.InstallDatabaseTools))
 
+	mux.HandleFunc("POST /v1/internal/agent-bootstrap", h.AgentBootstrap)
 	mux.HandleFunc("POST /v1/agent/enroll", h.AgentEnroll)
 	mux.HandleFunc("POST /v1/agent/heartbeat", h.requireAgent(h.AgentHeartbeat))
 	mux.HandleFunc("GET /v1/agent/stream", h.requireAgent(h.AgentStream))

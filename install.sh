@@ -316,11 +316,16 @@ EOF
   done
 
   if ! systemctl is-active --quiet epicpanel-agent; then
-    REG="$(curl -fsS -X POST http://127.0.0.1:8080/v1/internal/agent-bootstrap 2>/dev/null | tr -d '"' || true)"
+    # The control plane mints a token for the local node itself (loopback-only
+    # endpoint). Without this the served panel comes up with an empty fleet.
+    REG="$(curl -fsS -X POST http://127.0.0.1:8080/v1/internal/agent-bootstrap 2>/dev/null \
+      | sed -n 's/.*"registration_token":"\([^"]*\)".*/\1/p' || true)"
     if [ -n "${REG:-}" ]; then
       mkdir -p "$ETC_DIR"
       printf 'EPICPANEL_CONTROL_PLANE_URL=http://127.0.0.1:8080\nEPICPANEL_AGENT_TOKEN=%s\n' "$REG" >"$ETC_DIR/agent.env"
       chmod 600 "$ETC_DIR/agent.env"
+    else
+      warn "could not mint the local agent token — enroll later: sudo epicpanel-agent enroll --url http://127.0.0.1:8080 --token <token from Servers -> Add server>"
     fi
     systemctl enable epicpanel-agent >/dev/null 2>&1 || true
     systemctl restart epicpanel-agent || true
@@ -341,8 +346,9 @@ EOF
 
        $SETUP_URL
 
-   The wizard will: install required software, verify your
-   hostname, and create your admin account.
+   The wizard will: verify your hostname, then create your admin
+   account. Managed software (PHP, Node.js, etc.) is installed later
+   from the panel's Software page.
 
    Re-print the link later:
        sudo epicpanel-api setup-token

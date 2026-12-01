@@ -11,6 +11,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"golang.org/x/crypto/bcrypt"
 )
 
 var (
@@ -311,6 +312,104 @@ func (s *Store) RotateRegistrationToken(ctx context.Context, serverID uuid.UUID,
 		return "", time.Time{}, err
 	}
 	return raw, expiresAt, nil
+}
+
+// BootstrapLocal makes the panel host self-enrollable: it ensures a system
+// user, a default organization and the local server row exist, then returns a
+// fresh one-time registration token for that server. Safe to re-run — rows are
+// reused and any unused token for the local server is replaced. The caller
+// must restrict access to loopback (the installer runs on the panel host).
+func (s *Store) BootstrapLocal(ctx context.Context, tokenTTL time.Duration) (string, error) {
+	const (
+		systemEmail = "agent@epicpanel.local"
+		orgSlug     = "default"
+		serverName  = "this-server"
+	)
+	tx, err := s.Pool.Begin(ctx)
+	if err != nil {
+		return "", err
+	}
+	defer tx.Rollback(ctx)
+
+	if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(hashtext('epicpanel:agent-bootstrap'))`); err != nil {
+		return "", err
+	}
+
+	var userID uuid.UUID
+	err = tx.QueryRow(ctx, `SELECT id FROM users WHERE email = $1`, systemEmail).Scan(&userID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		hash, hashErr := bcrypt.GenerateFromPassword([]byte(uuid.NewString()), bcrypt.DefaultCost)
+		if hashErr != nil {
+			return "", hashErr
+		}
+		err = tx.QueryRow(ctx, `
+			INSERT INTO users (email, password_hash, name, is_platform_admin)
+			VALUES ($1, $2, $3, FALSE)
+			RETURNING id
+		`, systemEmail, string(hash), "EpicPanel Agent").Scan(&userID)
+		if isUniqueViolation(err) {
+			err = tx.QueryRow(ctx, `SELECT id FROM users WHERE email = $1`, systemEmail).Scan(&userID)
+		}
+	}
+	if err != nil {
+		return "", err
+	}
+
+	var orgID uuid.UUID
+	err = tx.QueryRow(ctx, `SELECT id FROM organizations WHERE slug = $1`, orgSlug).Scan(&orgID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		err = tx.QueryRow(ctx, `
+			INSERT INTO organizations (name, slug, created_by, package_id)
+			VALUES ('Default', $1, $2, (SELECT id FROM hosting_packages WHERE is_default = TRUE LIMIT 1))
+			RETURNING id
+		`, orgSlug, userID).Scan(&orgID)
+		if isUniqueViolation(err) {
+			err = tx.QueryRow(ctx, `SELECT id FROM organizations WHERE slug = $1`, orgSlug).Scan(&orgID)
+		}
+	}
+	if err != nil {
+		return "", err
+	}
+
+	var serverID uuid.UUID
+	err = tx.QueryRow(ctx, `
+		SELECT id FROM servers WHERE organization_id = $1 AND name = $2
+	`, orgID, serverName).Scan(&serverID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		err = tx.QueryRow(ctx, `
+			INSERT INTO servers (organization_id, name, registered_by)
+			VALUES ($1, $2, $3)
+			RETURNING id
+		`, orgID, serverName, userID).Scan(&serverID)
+		if isUniqueViolation(err) {
+			err = tx.QueryRow(ctx, `
+				SELECT id FROM servers WHERE organization_id = $1 AND name = $2
+			`, orgID, serverName).Scan(&serverID)
+		}
+	}
+	if err != nil {
+		return "", err
+	}
+
+	raw, hash, err := newToken("reg")
+	if err != nil {
+		return "", err
+	}
+	if _, err := tx.Exec(ctx, `
+		DELETE FROM server_registration_tokens WHERE server_id = $1 AND used_at IS NULL
+	`, serverID); err != nil {
+		return "", err
+	}
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO server_registration_tokens (server_id, token_hash, expires_at)
+		VALUES ($1, $2, $3)
+	`, serverID, hash, time.Now().Add(tokenTTL)); err != nil {
+		return "", err
+	}
+	if err := tx.Commit(ctx); err != nil {
+		return "", err
+	}
+	return raw, nil
 }
 
 func (s *Store) LatestMetrics(ctx context.Context, serverID uuid.UUID) (*Metrics, error) {

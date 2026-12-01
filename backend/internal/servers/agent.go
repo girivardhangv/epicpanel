@@ -3,6 +3,7 @@ package servers
 import (
 	"encoding/json"
 	"errors"
+	"net"
 	"net/http"
 	"strings"
 
@@ -35,6 +36,28 @@ func (h *Handler) requireAgent(next http.HandlerFunc) http.HandlerFunc {
 		}
 		next(w, r.WithContext(withAgentServer(r.Context(), srv)))
 	}
+}
+
+// POST /v1/internal/agent-bootstrap — mint a one-time registration token for
+// the local node so the installer can enroll the co-located agent without a
+// human first logging in. Loopback-only: a local root process can read the
+// database anyway, but remote callers must never touch the fleet.
+func (h *Handler) AgentBootstrap(w http.ResponseWriter, r *http.Request) {
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	ip := net.ParseIP(host)
+	if ip == nil || !ip.IsLoopback() {
+		httpapi.RespondError(w, httpapi.ErrForbidden("loopback access only"))
+		return
+	}
+	token, err := h.Store.BootstrapLocal(r.Context(), registrationTokenTTL)
+	if err != nil {
+		httpapi.RespondError(w, httpapi.ErrInternal(err))
+		return
+	}
+	httpapi.WriteJSON(w, http.StatusCreated, map[string]any{"registration_token": token})
 }
 
 // POST /v1/agent/enroll — exchange a one-time registration token for a

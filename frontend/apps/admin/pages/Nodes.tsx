@@ -265,8 +265,19 @@ export function ServersPage() {
     try {
       // Server registration stays on the org-scoped Phase 2 endpoint
       // (platform admins pass any org; the fleet is shared infrastructure).
+      // A brand-new panel has no servers yet, so rows[0] may not exist —
+      // resolve an org (or create one) instead of indexing an empty list.
+      let orgID = rows[0]?.organization_id
+      if (!orgID) {
+        const ov = await adminview.organizations()
+        orgID = ov.organizations?.[0]?.id
+      }
+      if (!orgID) {
+        const created = await api.post<{ id: string }>('/v1/organizations', { name: 'Platform' })
+        orgID = created.id
+      }
       const res = await api.post<{ server: Server; registration_token: string }>(
-        `/v1/organizations/${rows[0].organization_id}/servers`, { name },
+        `/v1/organizations/${orgID}/servers`, { name },
       )
       setRegToken({ server: res.server.name, token: res.registration_token })
       setShow(false)

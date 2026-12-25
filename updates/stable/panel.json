@@ -1,0 +1,34 @@
+{
+  "channel": "stable",
+  "expires_at": "2027-03-25T16:34:20Z",
+  "minimum_updater_version": "1.0.0",
+  "platforms": {
+    "linux-amd64": {
+      "filename": "epicpanel-v1.0.3-linux-amd64.tar.gz",
+      "sha256": "db0034d45dc3332687013fb8741b481faf09ac1d8b9f47c2bb412aeed30b7aed",
+      "size": 29590359,
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/v1.0.3/epicpanel-v1.0.3-linux-amd64.tar.gz"
+    },
+    "linux-arm64": {
+      "filename": "epicpanel-v1.0.3-linux-arm64.tar.gz",
+      "sha256": "f9d7de335b66471a308ddb7b74a3ea3999d627a396139b8864d312cedf01a2ad",
+      "size": 27800150,
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/v1.0.3/epicpanel-v1.0.3-linux-arm64.tar.gz"
+    }
+  },
+  "product": "epicpanel",
+  "provider": "github-releases",
+  "published_at": "2026-12-25T16:34:20Z",
+  "release_notes_url": "https://github.com/girivardhangv/epicpanel/releases/tag/v1.0.3",
+  "revision": 1798216460,
+  "schema_version": 1,
+  "severity": "normal",
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-25T16:34:20Z",
+    "value": "gEt/ZpLZPf+UeuHnvSW/xVRC1ONx8C3skxyblAiXXGdgmSdC61mIAAd86vbbwLmn5HbfPF/8mg9G1cg6n7E4AA=="
+  },
+  "summary": "EpicPanel v1.0.3 stable release — first public release",
+  "version": "1.0.3"
+}

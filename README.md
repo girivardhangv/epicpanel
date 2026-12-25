@@ -41,3 +41,9 @@ In EpicPanel, open **Servers** and choose **Add server**. Follow the instruction
 - [Browse all releases](https://github.com/girivardhangv/epicpanel/releases)
 - [Download the current installer](https://get.epicpanel.tech/get/install.sh)
 - [Open an issue](https://github.com/girivardhangv/epicpanel/issues)
+
+## License
+
+Proprietary Free-to-Use Binary License (All Rights Reserved) — see [LICENSE](LICENSE).
+
+Precompiled releases are free to install and run on servers you own or manage. Source code remains private and proprietary; redistribution or reverse engineering is not permitted without written permission. Third-party runtimes and tools remain subject to their respective open-source licenses.

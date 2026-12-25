@@ -1,0 +1,41 @@
+EpicPanel License
+Copyright (c) 2026 EpicPanel (girivardhangv). All Rights Reserved.
+
+1. Grant of License (Free-to-Use Binary License)
+Permission is hereby granted, free of charge, to any individual or organization
+("User") to download, install, and execute the official precompiled EpicPanel
+Control Plane, Node Agent, Updater binaries, installation scripts, and signed
+release metadata ("Software") on Linux servers owned or operated by the User,
+for personal or commercial web hosting and server management.
+
+2. Restrictions
+Except as expressly permitted in writing by the copyright holder, you may NOT:
+  a) Redistribute, mirror, resell, rent, lease, or sublicense the Software or
+     modified versions of the Software as a standalone product or competing
+     control panel distribution;
+  b) Decompile, disassemble, reverse engineer, or attempt to derive source code
+     from the precompiled binaries, except to the extent expressly permitted by
+     applicable law;
+  c) Remove, alter, or bypass any copyright notices, cryptographic release
+     signatures, or attribution included in the Software.
+
+3. Source Code & Ownership
+All title, ownership rights, and intellectual property rights in and to the
+Software and its underlying source code remain exclusively with EpicPanel
+(girivardhangv). No license or right to the source code is granted by this
+agreement.
+
+4. Third-Party Components
+EpicPanel may download, install, or manage third-party open-source runtimes and
+tools (including, without limitation, Nginx, Apache, OpenLiteSpeed, PHP,
+Node.js, Python, Go, PostgreSQL, MariaDB, Redis, phpMyAdmin, and Adminer). Each
+third-party component remains subject to its respective upstream license.
+
+5. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

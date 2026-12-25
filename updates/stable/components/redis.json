@@ -14,7 +14,7 @@
   },
   "channel": "stable",
   "component": "redis",
-  "expires_at": "2027-03-23T13:36:53Z",
+  "expires_at": "2027-03-25T18:10:50Z",
   "maximum_updater_protocol_version": 1,
   "minimum_updater_protocol_version": 1,
   "minimum_updater_version": "1.0.0",
@@ -31,7 +31,7 @@
       ],
       "sha256": "d3377ae9c2395575a6036510e2e2b19c139da6815186903f6268552e0c5f08e6",
       "size": 13094381,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-amzn-2023-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-amzn-2023-amd64.tar.gz"
     },
     "amzn-2023-arm64": {
       "architecture": "arm64",
@@ -45,7 +45,7 @@
       ],
       "sha256": "560dea7bb7d1e1de6df16e7767796fd0127df8b47ac60d15e83a7e55b3028242",
       "size": 12991236,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-amzn-2023-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-amzn-2023-arm64.tar.gz"
     },
     "debian-12-amd64": {
       "architecture": "amd64",
@@ -59,7 +59,7 @@
       ],
       "sha256": "57f2b936e6c22ad3b22306ddadec8ab243ea19b69221d558fb8931f6e1032bb3",
       "size": 13462315,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-debian-12-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-debian-12-amd64.tar.gz"
     },
     "debian-12-arm64": {
       "architecture": "arm64",
@@ -73,7 +73,7 @@
       ],
       "sha256": "fa47926470944f68bada28cdb235b11e055e8b5995ea6add10842fad3ef5807d",
       "size": 13146313,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-debian-12-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-debian-12-arm64.tar.gz"
     },
     "debian-13-amd64": {
       "architecture": "amd64",
@@ -87,7 +87,7 @@
       ],
       "sha256": "b380e90b0f11c506791677bbca5a561866ef6d2b3d3d6888639de6b2007f4105",
       "size": 13637763,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-debian-13-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-debian-13-amd64.tar.gz"
     },
     "debian-13-arm64": {
       "architecture": "arm64",
@@ -101,7 +101,7 @@
       ],
       "sha256": "5ab8f729e4d7e3510f500b33b4f29eecb5186c852a1cc53b970b58f3fd9416a9",
       "size": 13245839,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-debian-13-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-debian-13-arm64.tar.gz"
     },
     "rocky-10-amd64": {
       "architecture": "amd64",
@@ -115,7 +115,7 @@
       ],
       "sha256": "222444ea2f9012ad3d0bec57538ea5d89cc328609c0c9f3d16518f3cf4e100e3",
       "size": 13475590,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-rocky-10-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-rocky-10-amd64.tar.gz"
     },
     "rocky-10-arm64": {
       "architecture": "arm64",
@@ -129,7 +129,7 @@
       ],
       "sha256": "c08e53671f1edae0a0f1e02e4a63cf1709f28703bd2498ef1d2ccd4a68a56e56",
       "size": 13143242,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-rocky-10-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-rocky-10-arm64.tar.gz"
     },
     "rocky-9-amd64": {
       "architecture": "amd64",
@@ -143,7 +143,7 @@
       ],
       "sha256": "8f5bbaee54d80f4d0f1b0717346ef25b3d23d54450e078a47e73374b14d4892e",
       "size": 13105301,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-rocky-9-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-rocky-9-amd64.tar.gz"
     },
     "rocky-9-arm64": {
       "architecture": "arm64",
@@ -157,7 +157,7 @@
       ],
       "sha256": "2c51edfc0b33b7212c5c9e409e4409ade70cae14ea6472836961de304190b337",
       "size": 12990441,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-rocky-9-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-rocky-9-arm64.tar.gz"
     },
     "ubuntu-22.04-amd64": {
       "architecture": "amd64",
@@ -171,7 +171,7 @@
       ],
       "sha256": "93e04bd2234539d2c00a1d0c23de5d14b86d89f58ed20f596b639d66c4520070",
       "size": 13701857,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-ubuntu-22.04-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-ubuntu-22.04-amd64.tar.gz"
     },
     "ubuntu-22.04-arm64": {
       "architecture": "arm64",
@@ -185,7 +185,7 @@
       ],
       "sha256": "c9fcb9a4627570553aec8a35abb8aa490e606002b8f8b5a343b5260bd8b9f889",
       "size": 13515480,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-ubuntu-22.04-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-ubuntu-22.04-arm64.tar.gz"
     },
     "ubuntu-24.04-amd64": {
       "architecture": "amd64",
@@ -199,7 +199,7 @@
       ],
       "sha256": "62c6461d4f67341fc86b06e02371e68b3f0ce537640e84600c4e3633d292d59f",
       "size": 13962620,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-ubuntu-24.04-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-ubuntu-24.04-amd64.tar.gz"
     },
     "ubuntu-24.04-arm64": {
       "architecture": "arm64",
@@ -213,7 +213,7 @@
       ],
       "sha256": "5816ada68d75a0b96b7339d63380425bfacc6a9e50bdfcebf2158db8c18dc234",
       "size": 13620197,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-ubuntu-24.04-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-ubuntu-24.04-arm64.tar.gz"
     },
     "ubuntu-26.04-amd64": {
       "architecture": "amd64",
@@ -227,7 +227,7 @@
       ],
       "sha256": "256041ab3c6d955b1fa38bd46d3ac6b7c84686ca80253f80fa5f31eba4be9d21",
       "size": 13957297,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-ubuntu-26.04-amd64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-ubuntu-26.04-amd64.tar.gz"
     },
     "ubuntu-26.04-arm64": {
       "architecture": "arm64",
@@ -241,25 +241,25 @@
       ],
       "sha256": "49c58c2d3b0b22d959b61eb2840580c29a32d0993702910e970b6c46d7adad74",
       "size": 13822238,
-      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/redis-stable-v8.12.2-r2/epicpanel-redis-8.12.2-ubuntu-26.04-arm64.tar.gz"
+      "url": "https://github.com/girivardhangv/epicpanel/releases/download/redis-stable-v8.12.2/epicpanel-redis-8.12.2-ubuntu-26.04-arm64.tar.gz"
     }
   },
   "product": "epicpanel-runtimes",
-  "published_at": "2026-12-23T13:36:53Z",
-  "release_id": "redis-stable-v8.12.2-r2-51341768274001",
-  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/redis-stable-v8.12.2-r2",
+  "published_at": "2026-12-25T18:10:50Z",
+  "release_id": "redis-stable-v8.12.2-51825842453001",
+  "release_notes": "https://github.com/girivardhangv/epicpanel/releases/tag/redis-stable-v8.12.2",
   "required_configuration_schema_level": 1,
   "required_database_migration_level": 0,
   "required_dependencies": [],
-  "revision": 51341768274001,
+  "revision": 51825842453001,
   "rollback_compatible": true,
   "runtime_compatibility": {},
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-23T13:36:53Z",
-    "value": "cQx8tap/ngyqo0UYMW11VBkwZUkHWPMD9IhcXUTU+Chch4EYzoizh3VcIRnNSB94rDZWhCX0U4inLq4SNFVICg=="
+    "signed_at": "2026-12-25T18:10:50Z",
+    "value": "hXrAd1QiNL7hu4Kc9Pa7h/VahyWCO8jAjGX/M2yMm+gMI6ch/5hTktUwtcOiwlLSfngvDqOTnFQ6DudP9IqSCA=="
   },
   "supported_architectures": [
     "amd64",

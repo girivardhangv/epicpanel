@@ -1,0 +1,82 @@
+{
+  "abi": {
+    "cpu_baseline": "x86-64",
+    "libc_family": "glibc",
+    "min_libc_version": "2.34",
+    "min_openssl_version": "3.0.0",
+    "openssl_series": "3.x"
+  },
+  "arch": "amd64",
+  "artifact": {
+    "filename": "nodejs-v22.23.5-linux-amd64.tar.zst",
+    "format": "tar.zst",
+    "path": "v1/nodejs/22/linux-x86_64-glibc234/22.23.5-4.1/nodejs-v22.23.5-linux-amd64.tar.zst",
+    "sha256": "9648a6707dcfdd355ec886af53792e25b4a8bc3e27068306460ff9597f986e39",
+    "size_bytes": 33918170,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v22.23.5-stable-4/nodejs-v22.23.5-linux-amd64.tar.zst"
+  },
+  "build_id": "22.23.5-4.1",
+  "build_metadata": {
+    "builder_image": "rockylinux:9 + gcc-toolset-12",
+    "built_at": "2026-11-11T11:07:39Z",
+    "compiler": "gcc (GCC) 12.2.1 20221121 (Red Hat 12.2.1-7)",
+    "configure_flags": [
+      "--prefix=/opt/epicpanel/runtime",
+      "--with-intl=full-icu"
+    ],
+    "source_date_epoch": 1794395259,
+    "source_revision": "node-v22.23.5",
+    "source_sha256": "6cce7c58bf058700c643944903d60a325e8c9ceede1f5c2c088b435f2ada091a",
+    "source_url": "https://nodejs.org/dist/v22.23.5/node-v22.23.5.tar.xz"
+  },
+  "channel": "stable",
+  "distro_compatibility": [
+    "ubuntu-22.04+",
+    "debian-12+",
+    "rocky-9+",
+    "almalinux-9+"
+  ],
+  "install_layout": {
+    "cli_path": "bin/node",
+    "npm_path": "bin/npm",
+    "npx_path": "bin/npx"
+  },
+  "release_version": "22.23.5",
+  "revision": 4,
+  "runtime_type": "nodejs",
+  "schema_version": 1,
+  "security": {
+    "eol_date": "2027-04-30",
+    "status": "supported"
+  },
+  "series": "22",
+  "shared_libraries": [
+    {
+      "soname": "/lib64/ld-linux-x86-64.so.2",
+      "source": "system"
+    },
+    {
+      "soname": "libc.so.6",
+      "source": "system"
+    },
+    {
+      "soname": "libgcc_s.so.1",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libm.so.6",
+      "source": "system"
+    },
+    {
+      "soname": "libstdc++.so.6",
+      "source": "bundled_private"
+    }
+  ],
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-12T19:44:01Z",
+    "value": "sozNS7fvJdsU+YCNucYAaou0GzDdQBp6mPSLYC0GslQQSTV6QSyd7MehReW4k9FTfYYlJvhuBqi260890ntwBQ=="
+  },
+  "target": "linux-x86_64-glibc234"
+}

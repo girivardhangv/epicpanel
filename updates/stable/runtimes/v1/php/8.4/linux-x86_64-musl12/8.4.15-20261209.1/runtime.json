@@ -1,0 +1,262 @@
+{
+  "abi": {
+    "cpu_baseline": "x86-64-v2",
+    "libc_family": "musl",
+    "min_libc_version": "1.2.4",
+    "min_openssl_version": "3.0.0",
+    "openssl_series": "3.x",
+    "zend_extension_api": "420240924",
+    "zend_module_api": "20240924",
+    "zts": false
+  },
+  "arch": "amd64",
+  "artifact": {
+    "filename": "php-8.4.15-linux-x86_64-musl12.tar.zst",
+    "format": "tar.zst",
+    "path": "v1/php/8.4/linux-x86_64-musl12/8.4.15-20261209.1/php-8.4.15-linux-x86_64-musl12.tar.zst",
+    "sha256": "da665f098340adf106fdf14651ed3b4201106755c6e1bae6ed97897a617426c2",
+    "size_bytes": 35007115,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.09-11/php-8.4.15-linux-x86_64-musl12.tar.zst"
+  },
+  "build_id": "8.4.15-20261209.1",
+  "build_metadata": {
+    "builder_image": "epicpanel/php-builder",
+    "built_at": "2026-12-09T05:50:42Z",
+    "compiler": "gcc (Alpine 13.2.1_git20240309) 13.2.1 20240309",
+    "configure_flags": [
+      "--prefix=/opt/epicpanel/runtimes/php/8.4",
+      "--disable-rpath",
+      "--with-config-file-path=/opt/epicpanel/runtimes/php/8.4/etc",
+      "--with-config-file-scan-dir=/opt/epicpanel/runtimes/php/8.4/etc/conf.d",
+      "--enable-fpm",
+      "--with-fpm-user=www-data",
+      "--with-fpm-group=www-data",
+      "--with-fpm-systemd=no",
+      "--enable-cli",
+      "--disable-cgi",
+      "--disable-phpdbg",
+      "--enable-mysqlnd",
+      "--enable-pdo",
+      "--enable-mbstring",
+      "--enable-fileinfo",
+      "--with-openssl",
+      "--with-curl",
+      "--with-zlib",
+      "--with-sodium",
+      "--with-password-argon2",
+      "--enable-bcmath=shared",
+      "--enable-gd=shared",
+      "--with-jpeg",
+      "--with-webp",
+      "--with-freetype",
+      "--enable-intl=shared",
+      "--enable-soap=shared",
+      "--with-zip=shared",
+      "--with-gmp=shared,/opt/epicpanel/runtimes/php/8.4",
+      "--with-ldap=shared,/opt/epicpanel/runtimes/php/8.4",
+      "--with-mysqli=shared,mysqlnd",
+      "--with-pdo-mysql=shared,mysqlnd",
+      "--with-pgsql=shared,/opt/epicpanel/runtimes/php/8.4",
+      "--with-pdo-pgsql=shared,/opt/epicpanel/runtimes/php/8.4",
+      "--enable-opcache",
+      "PKG_CONFIG_PATH=/opt/epicpanel/runtimes/php/8.4/lib/pkgconfig",
+      "EXTENSION_DIR=/opt/epicpanel/runtimes/php/8.4/extensions"
+    ],
+    "source_sha256": "a060684f614b8344f9b34c334b6ba8db1177555997edb5b1aceab0a4b807da7e",
+    "source_url": "https://www.php.net/distributions/php-8.4.15.tar.xz"
+  },
+  "builtin_extensions": [
+    "core",
+    "ctype",
+    "curl",
+    "date",
+    "dom",
+    "fileinfo",
+    "filter",
+    "hash",
+    "iconv",
+    "json",
+    "libxml",
+    "mbstring",
+    "mysqlnd",
+    "openssl",
+    "pcre",
+    "pdo",
+    "pdo_sqlite",
+    "phar",
+    "posix",
+    "random",
+    "reflection",
+    "session",
+    "simplexml",
+    "sodium",
+    "spl",
+    "sqlite3",
+    "standard",
+    "tokenizer",
+    "xml",
+    "xmlreader",
+    "xmlwriter",
+    "zlib"
+  ],
+  "channel": "stable",
+  "distro_compatibility": [
+    "alpine>=3.19"
+  ],
+  "extension_compatibility": {
+    "builtin_extensions": [
+      "core",
+      "ctype",
+      "curl",
+      "date",
+      "dom",
+      "fileinfo",
+      "filter",
+      "hash",
+      "iconv",
+      "json",
+      "libxml",
+      "mbstring",
+      "mysqlnd",
+      "openssl",
+      "pcre",
+      "pdo",
+      "pdo_sqlite",
+      "phar",
+      "posix",
+      "random",
+      "reflection",
+      "session",
+      "simplexml",
+      "sodium",
+      "spl",
+      "sqlite3",
+      "standard",
+      "tokenizer",
+      "xml",
+      "xmlreader",
+      "xmlwriter",
+      "zlib"
+    ],
+    "included_shared_extensions": [
+      "apcu",
+      "bcmath",
+      "gd",
+      "gmp",
+      "igbinary",
+      "imagick",
+      "intl",
+      "ldap",
+      "memcached",
+      "mysqli",
+      "opcache",
+      "pdo_mysql",
+      "pdo_pgsql",
+      "pgsql",
+      "redis",
+      "soap",
+      "xdebug",
+      "zip"
+    ],
+    "zend_extension_api": "420240924",
+    "zend_module_api": "20240924",
+    "zts": false
+  },
+  "included_shared_extensions": [
+    "apcu",
+    "bcmath",
+    "gd",
+    "gmp",
+    "igbinary",
+    "imagick",
+    "intl",
+    "ldap",
+    "memcached",
+    "mysqli",
+    "opcache",
+    "pdo_mysql",
+    "pdo_pgsql",
+    "pgsql",
+    "redis",
+    "soap",
+    "xdebug",
+    "zip"
+  ],
+  "install_instructions": "Extract under /opt/epicpanel/runtimes/php/8.4 with RPATH=$ORIGIN/../lib and configure epicpanel-php-8.4-fpm systemd pools.",
+  "install_layout": {
+    "cli_path": "bin/php",
+    "extension_dir_rel": "extensions",
+    "fpm_path": "sbin/php-fpm",
+    "php_config_path": "bin/php-config",
+    "phpize_path": "bin/phpize"
+  },
+  "release_version": "8.4.15",
+  "revision": 2026120905,
+  "runtime_type": "php",
+  "sbom": {
+    "filename": "php-8.4.15-linux-x86_64-musl12.sbom.spdx.json",
+    "format": "json",
+    "path": "v1/php/8.4/linux-x86_64-musl12/8.4.15-20261209.1/php-8.4.15-linux-x86_64-musl12.sbom.spdx.json",
+    "sha256": "a705b7fdaf3bfd47fea2464305fddd688b8f6f2c4e6c824ba6b7a274744fbd50",
+    "size_bytes": 554
+  },
+  "schema_version": 1,
+  "security": {
+    "eol_date": "2028-12-31",
+    "status": "supported"
+  },
+  "series": "8.4",
+  "shared_libraries": [
+    {
+      "soname": "/lib/ld-musl-x86_64.so.1",
+      "source": "system"
+    },
+    {
+      "soname": "libargon2.so.1",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libc.musl-x86_64.so.1",
+      "source": "system"
+    },
+    {
+      "soname": "libcrypto.so.3",
+      "source": "system"
+    },
+    {
+      "soname": "libcurl.so.4",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libonig.so.5",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libsodium.so.26",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libsqlite3.so.0",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libssl.so.3",
+      "source": "system"
+    },
+    {
+      "soname": "libxml2.so.2",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libz.so.1",
+      "source": "system"
+    }
+  ],
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-09T05:56:32Z",
+    "value": "ORkBUoD1gwyUBZqOuo9Jdb2dTNecv61jBW1jGwjB8bY+0lWiEeHHBiVYrVf5w8nTI3N9sPMOuGOSBEFj93sWAA=="
+  },
+  "target": "linux-x86_64-musl12"
+}

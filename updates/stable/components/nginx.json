@@ -1,0 +1,346 @@
+{
+  "build_metadata": {
+    "builder_image": "per-platform; see artifact build.json",
+    "compiler": "per-platform; see artifact build.json",
+    "configure_flags": [
+      "--prefix=/opt/epicpanel/runtimes/nginx/current",
+      "--sbin-path=/opt/epicpanel/runtimes/nginx/current/sbin/nginx",
+      "--modules-path=/opt/epicpanel/runtimes/nginx/current/modules",
+      "--conf-path=/opt/epicpanel/config/nginx/nginx.conf",
+      "--pid-path=/run/epicpanel/nginx/nginx.pid",
+      "--error-log-path=/opt/epicpanel/logs/nginx/error.log",
+      "--http-log-path=/opt/epicpanel/logs/nginx/access.log",
+      "--http-client-body-temp-path=/opt/epicpanel/data/nginx/tmp/client_body",
+      "--http-proxy-temp-path=/opt/epicpanel/data/nginx/tmp/proxy",
+      "--http-fastcgi-temp-path=/opt/epicpanel/data/nginx/tmp/fastcgi",
+      "--http-uwsgi-temp-path=/opt/epicpanel/data/nginx/tmp/uwsgi",
+      "--http-scgi-temp-path=/opt/epicpanel/data/nginx/tmp/scgi",
+      "--with-compat",
+      "--with-file-aio",
+      "--with-threads",
+      "--with-http_ssl_module",
+      "--with-http_v2_module",
+      "--with-http_realip_module",
+      "--with-http_stub_status_module",
+      "--with-http_gzip_static_module",
+      "--with-http_auth_request_module",
+      "--with-http_secure_link_module",
+      "--with-stream",
+      "--with-stream_ssl_module",
+      "--with-pcre-jit"
+    ],
+    "modules": [
+      "compat",
+      "file-aio",
+      "threads",
+      "http_ssl",
+      "http_v2",
+      "http_realip",
+      "http_stub_status",
+      "http_gzip_static",
+      "http_auth_request",
+      "http_secure_link",
+      "stream",
+      "stream_ssl",
+      "pcre-jit"
+    ],
+    "source_sha256": "ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039",
+    "source_url": "https://nginx.org/download/nginx-1.30.9.tar.gz"
+  },
+  "channel": "stable",
+  "component": "nginx",
+  "expires_at": "2027-03-23T13:20:27Z",
+  "maximum_updater_protocol_version": 1,
+  "minimum_updater_protocol_version": 1,
+  "minimum_updater_version": "1.0.0",
+  "platforms": {
+    "amzn-2023-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-nginx-1.30.9-amzn-2023-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "amzn-2023",
+      "required_dependencies": [
+        "glibc",
+        "pcre2",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "a328e4ccbf5b06f566b365f510a52eaab928d8650b4bb260476344dc3f093707",
+      "size": 2846412,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-amzn-2023-amd64.tar.gz"
+    },
+    "amzn-2023-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-nginx-1.30.9-amzn-2023-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "amzn-2023",
+      "required_dependencies": [
+        "glibc",
+        "pcre2",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "7acbae0bbeab947b86321403628fc608b96a102968eb558499ad7cdd98daaa90",
+      "size": 2846193,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-amzn-2023-arm64.tar.gz"
+    },
+    "debian-12-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-nginx-1.30.9-debian-12-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.36",
+      "os": "debian-12",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "7940c278ec4ee301b4e509ad676798d1dd8f21ecaf14b53921fbecd3ff2f3f7e",
+      "size": 2938711,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-debian-12-amd64.tar.gz"
+    },
+    "debian-12-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-nginx-1.30.9-debian-12-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.36",
+      "os": "debian-12",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "61ac49e603167036a0ef89e934a43c11a02a5077d3e337dca7edfd3728a7eed1",
+      "size": 2936415,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-debian-12-arm64.tar.gz"
+    },
+    "debian-13-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-nginx-1.30.9-debian-13-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.41",
+      "os": "debian-13",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "e3e491a00d3dead0feaaeec13be699fc0ac4ac28058c82c3511b3e08b8fb5613",
+      "size": 2885212,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-debian-13-amd64.tar.gz"
+    },
+    "debian-13-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-nginx-1.30.9-debian-13-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.41",
+      "os": "debian-13",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "a1a123ca80b1c47fd17da5959fca368d5c84b23dc9d393b4de956a5e56140049",
+      "size": 2863440,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-debian-13-arm64.tar.gz"
+    },
+    "rocky-10-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-nginx-1.30.9-rocky-10-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "rocky-10",
+      "required_dependencies": [
+        "glibc",
+        "pcre2",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "e4ca88f5cbd620efbf72dc1c74e7e6b9373c4f374f7ea5d725d8b45472e5d5d3",
+      "size": 2862312,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-rocky-10-amd64.tar.gz"
+    },
+    "rocky-10-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-nginx-1.30.9-rocky-10-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "rocky-10",
+      "required_dependencies": [
+        "glibc",
+        "pcre2",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "fc290c29c424ac89f6d9d5e5d83edee17c74ec0bd8bb7332f2f825da2f47e758",
+      "size": 2838965,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-rocky-10-arm64.tar.gz"
+    },
+    "rocky-9-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-nginx-1.30.9-rocky-9-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "rocky-9",
+      "required_dependencies": [
+        "glibc",
+        "pcre2",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "a3427c9a36415d4c35107f5e305cee683bae05c5882babe7c76a839a983cc624",
+      "size": 2846968,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-rocky-9-amd64.tar.gz"
+    },
+    "rocky-9-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-nginx-1.30.9-rocky-9-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.34",
+      "os": "rocky-9",
+      "required_dependencies": [
+        "glibc",
+        "pcre2",
+        "openssl-libs",
+        "zlib"
+      ],
+      "sha256": "426572fc04b9cecca7af4da8d0aff149979b721c45c6c2574460d1184aabaadf",
+      "size": 2846188,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-rocky-9-arm64.tar.gz"
+    },
+    "ubuntu-22.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-nginx-1.30.9-ubuntu-22.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "26fdf9b5d6bedb9dc428ee0ddd4c11e51c036eeae13f6c00ffcd132bd8508980",
+      "size": 3051006,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-ubuntu-22.04-amd64.tar.gz"
+    },
+    "ubuntu-22.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-nginx-1.30.9-ubuntu-22.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3",
+        "zlib1g"
+      ],
+      "sha256": "a1e8fc247f1c6939f7c4d18cc251458d68384b0387362c27ff0a41800fede032",
+      "size": 3051507,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-ubuntu-22.04-arm64.tar.gz"
+    },
+    "ubuntu-24.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-nginx-1.30.9-ubuntu-24.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "4c2be69c5ed1f33b11eba4bbf0933f12f311314b66823f138f654b9a852dadb2",
+      "size": 2991102,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-ubuntu-24.04-amd64.tar.gz"
+    },
+    "ubuntu-24.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-nginx-1.30.9-ubuntu-24.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.39",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "cbdad3074bdf01021b8a147bb1c3a25bb25fa59de745bb1bcb404fd65ec22cd4",
+      "size": 2982852,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-ubuntu-24.04-arm64.tar.gz"
+    },
+    "ubuntu-26.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-nginx-1.30.9-ubuntu-26.04-amd64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.43",
+      "os": "ubuntu-26.04",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "5eeda692d3b788e947b65cb5c8401e32197c72cb91fe3e7660de0527974b6b80",
+      "size": 3010408,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-ubuntu-26.04-amd64.tar.gz"
+    },
+    "ubuntu-26.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-nginx-1.30.9-ubuntu-26.04-arm64.tar.gz",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.43",
+      "os": "ubuntu-26.04",
+      "required_dependencies": [
+        "libc6",
+        "libpcre2-8-0",
+        "libssl3t64",
+        "zlib1g"
+      ],
+      "sha256": "efa2df4d7328416f535baf3bd0fdf384bed8fd08616fd174ad3db5a0647bfb11",
+      "size": 2986152,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nginx-stable-v1.30.9-r2/epicpanel-nginx-1.30.9-ubuntu-26.04-arm64.tar.gz"
+    }
+  },
+  "product": "epicpanel-runtimes",
+  "published_at": "2026-12-23T13:20:27Z",
+  "release_id": "nginx-stable-v1.30.9-r2-51341774257001",
+  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/nginx-stable-v1.30.9-r2",
+  "required_configuration_schema_level": 1,
+  "required_database_migration_level": 0,
+  "required_dependencies": [],
+  "revision": 51341774257001,
+  "rollback_compatible": true,
+  "runtime_compatibility": {},
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-23T13:20:27Z",
+    "value": "5CgpZmiGP68Q38TsHFC6kTwEZKaCR7T2jhT3aBFAPTZau1A3A3zfzsjj0Tl+0M30Valaa7GtPouocxf3ipExCg=="
+  },
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "supported_os": [
+    "amzn-2023",
+    "debian-12",
+    "debian-13",
+    "rocky-10",
+    "rocky-9",
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "ubuntu-26.04"
+  ],
+  "version": "1.30.9"
+}

@@ -1,0 +1,54 @@
+{
+  "abi": {
+    "cpu_baseline": "x86-64",
+    "libc_family": "glibc",
+    "min_libc_version": "2.34"
+  },
+  "arch": "amd64",
+  "artifact": {
+    "filename": "golang-v1.26.12-linux-amd64.tar.zst",
+    "format": "tar.zst",
+    "path": "v1/golang/1.26/linux-x86_64-glibc234/1.26.12-4.1/golang-v1.26.12-linux-amd64.tar.zst",
+    "sha256": "bd2aff13133354f2f10e6de608ef92b4e22bccf71502c3fe53f91172e7a9bfbb",
+    "size_bytes": 46519705,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/golang-runtimes-v1.26.12-stable-1/golang-v1.26.12-linux-amd64.tar.zst"
+  },
+  "build_id": "1.26.12-4.1",
+  "build_metadata": {
+    "builder_image": "official go.dev release repackaged in clean-room ubuntu:24.04",
+    "built_at": "2026-12-04T21:51:27Z",
+    "compiler": "go1.26.12",
+    "configure_flags": [],
+    "source_sha256": "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f",
+    "source_url": "https://go.dev/dl/go1.26.12.linux-amd64.tar.gz"
+  },
+  "channel": "stable",
+  "distro_compatibility": [
+    "ubuntu-22.04+",
+    "debian-12+",
+    "rocky-9+",
+    "almalinux-9+",
+    "amzn-2023+"
+  ],
+  "install_layout": {
+    "cli_path": "bin/go",
+    "gofmt_path": "bin/gofmt"
+  },
+  "release_version": "1.26.12",
+  "revision": 4,
+  "runtime_type": "golang",
+  "schema_version": 1,
+  "security": {
+    "eol_date": "2027-02-28",
+    "status": "active"
+  },
+  "series": "1.26",
+  "shared_libraries": [],
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-16T06:15:06Z",
+    "value": "67nxCA/wnjHtvbLAxejqWq2CuYrbra1JqXG+A3A1322WddOccwJ6Rct8ia+e834n3QHElQNIFKJGff5TOoKQBw=="
+  },
+  "target": "linux-x86_64-glibc234"
+}

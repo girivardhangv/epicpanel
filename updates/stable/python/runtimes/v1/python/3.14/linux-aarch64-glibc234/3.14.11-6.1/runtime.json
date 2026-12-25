@@ -1,0 +1,142 @@
+{
+  "abi": {
+    "cpu_baseline": "armv8-a",
+    "libc_family": "glibc",
+    "min_libc_version": "2.34",
+    "min_openssl_version": "3.0.0",
+    "openssl_series": "3.x"
+  },
+  "arch": "arm64",
+  "artifact": {
+    "filename": "python-v3.14.11-linux-arm64.tar.zst",
+    "format": "tar.zst",
+    "path": "v1/python/3.14/linux-aarch64-glibc234/3.14.11-6.1/python-v3.14.11-linux-arm64.tar.zst",
+    "sha256": "bc9b79b81c09aae778d3660cbdfeffe622b0d0f33f182ea24e271f6c6893ed56",
+    "size_bytes": 30251079,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/python-runtimes-v3.14.11-stable-2/python-v3.14.11-linux-arm64.tar.zst"
+  },
+  "build_id": "3.14.11-6.1",
+  "build_metadata": {
+    "builder_image": "rockylinux:9",
+    "built_at": "2025-12-06T05:46:40Z",
+    "compiler": "gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-17)",
+    "configure_flags": [
+      "--prefix=/opt/epicpanel/runtime",
+      "--enable-shared",
+      "--enable-ipv6",
+      "--enable-loadable-sqlite-extensions",
+      "--with-ensurepip=install",
+      "--with-system-expat",
+      "--with-system-ffi",
+      "--with-openssl=/usr"
+    ],
+    "source_sha256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+    "source_url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tar.xz"
+  },
+  "channel": "stable",
+  "distro_compatibility": [
+    "ubuntu-22.04+",
+    "debian-12+",
+    "rocky-9+",
+    "almalinux-9+",
+    "amzn-2023+"
+  ],
+  "install_layout": {
+    "cli_path": "bin/python3",
+    "pip_path": "bin/pip3"
+  },
+  "release_version": "3.14.11",
+  "revision": 6,
+  "runtime_type": "python",
+  "schema_version": 1,
+  "security": {
+    "eol_date": "2030-10-31",
+    "status": "active"
+  },
+  "series": "3.14",
+  "shared_libraries": [
+    {
+      "soname": "libbz2.so.1",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libc.so.6",
+      "source": "system"
+    },
+    {
+      "soname": "libcrypto.so.3",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libexpat.so.1",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libffi.so.8",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libgdbm.so.6",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libgdbm_compat.so.4",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "liblzma.so.5",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libm.so.6",
+      "source": "system"
+    },
+    {
+      "soname": "libncursesw.so.6",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libpanelw.so.6",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libpython3.14.so.1.0",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libreadline.so.8",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libsqlite3.so.0",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libssl.so.3",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libtinfo.so.6",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libuuid.so.1",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libz.so.1",
+      "source": "bundled_private"
+    },
+    {
+      "soname": "libzstd.so.1",
+      "source": "bundled_private"
+    }
+  ],
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-16T06:19:20Z",
+    "value": "c3w5ihzLgAUOkFkLsoVYpvFwfuOkHGt/9bfxCOxFg9vClNC5WOFDwdr4aivu6/aqZC3SQf3lBfXZofqJOEvfBg=="
+  },
+  "target": "linux-aarch64-glibc234"
+}

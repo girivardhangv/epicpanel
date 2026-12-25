@@ -1,0 +1,54 @@
+{
+  "abi": {
+    "cpu_baseline": "armv8-a",
+    "libc_family": "glibc",
+    "min_libc_version": "2.34"
+  },
+  "arch": "arm64",
+  "artifact": {
+    "filename": "golang-v1.27.5-linux-arm64.tar.zst",
+    "format": "tar.zst",
+    "path": "v1/golang/1.27/linux-aarch64-glibc234/1.27.5-5.1/golang-v1.27.5-linux-arm64.tar.zst",
+    "sha256": "f791abae4b2067edccc880bd5e2f43dd97a019a0e9bccc553c7830a207aaf285",
+    "size_bytes": 47505802,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/golang-runtimes-v1.27.5-stable-2/golang-v1.27.5-linux-arm64.tar.zst"
+  },
+  "build_id": "1.27.5-5.1",
+  "build_metadata": {
+    "builder_image": "official go.dev release repackaged in clean-room ubuntu:24.04",
+    "built_at": "2026-12-04T21:51:27Z",
+    "compiler": "go1.27.5",
+    "configure_flags": [],
+    "source_sha256": "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb",
+    "source_url": "https://go.dev/dl/go1.27.5.linux-arm64.tar.gz"
+  },
+  "channel": "stable",
+  "distro_compatibility": [
+    "ubuntu-22.04+",
+    "debian-12+",
+    "rocky-9+",
+    "almalinux-9+",
+    "amzn-2023+"
+  ],
+  "install_layout": {
+    "cli_path": "bin/go",
+    "gofmt_path": "bin/gofmt"
+  },
+  "release_version": "1.27.5",
+  "revision": 5,
+  "runtime_type": "golang",
+  "schema_version": 1,
+  "security": {
+    "eol_date": "2027-08-31",
+    "status": "active"
+  },
+  "series": "1.27",
+  "shared_libraries": [],
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-16T06:21:13Z",
+    "value": "s0F2tRgMo6B+nBqe4oaVJIogGbNdVUuU7QvLUgJ66p4GsOqRvLICydi7HbFkVQy0T93d2xHZRDqzA/ZILSo+AA=="
+  },
+  "target": "linux-aarch64-glibc234"
+}

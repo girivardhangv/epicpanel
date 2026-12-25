@@ -2,22 +2,22 @@
   "keys": [
     {
       "algorithm": "ed25519",
-      "fingerprint_sha256": "4ee96a05d2fb5088974f09cc78923d8346f6aa17416c078ec44870dbdce9f002",
+      "fingerprint_sha256": "2e69b58fcf7dc5c9e884d8992eda0ca6189717735487f3976fa778a9666379a3",
       "key_id": "ep-release-2026",
-      "not_after": "2028-12-24T16:33:11Z",
-      "not_before": "2026-12-25T16:33:11Z",
-      "public_key_base64": "iZhBKlbSIUwv+rhqE3Uk2sXCKukv54u0tzLdWmTGwqk=",
-      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiZhBKlbSIUwv+rhqE3Uk2sXCKukv54u0tzLdWmTGwqk=\n-----END PUBLIC KEY-----\n",
+      "not_after": "2028-12-05T16:21:24Z",
+      "not_before": "2026-12-06T16:21:24Z",
+      "public_key_base64": "f4p3l1pUy2hp5lQIanBzD+eU16L4kBh+0gcTcPj0eFk=",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAf4p3l1pUy2hp5lQIanBzD+eU16L4kBh+0gcTcPj0eFk=\n-----END PUBLIC KEY-----\n",
       "status": "active"
     }
   ],
-  "revision": 1798216391,
+  "revision": 1796574084,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-25T16:33:11Z",
-    "value": "4FBX5I6oXh19jeu72uZy+GeczNoMtxav2aRciw5njb/GgfA5qPJF23XbuUkUvnH838CXS3+LOonhMKX8hvBUDw=="
+    "signed_at": "2026-12-24T16:49:28Z",
+    "value": "tBvKPUY3rxagyHcXDwpj/f0H+1KuFAn8GCqiRF8a/BKVXWhSzj1PZHefKURdiZ411p16S5IQUAx7ui42wiPnAg=="
   },
-  "updated_at": "2026-12-25T16:33:11Z"
+  "updated_at": "2026-12-06T16:21:24Z"
 }

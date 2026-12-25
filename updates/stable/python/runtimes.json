@@ -1,0 +1,104 @@
+{
+  "catalog_revision": 1798033876,
+  "channel": "stable",
+  "expires_at": "2027-03-23T13:51:16Z",
+  "generated_at": "2026-12-23T13:51:16Z",
+  "keys_url": "https://get.epicutils.app/updates/keys.json",
+  "product": "epicpanel-runtimes",
+  "provider": "github-releases",
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-23T13:51:16Z",
+    "value": "UkAxW/r9d+7BLfc1/IuvZpDeXVqqOJad1Us5sVeIqb3n615uvO/VHsn7rxHKyuGB5EqLJvJH65m+cw1dkwhVCg=="
+  },
+  "versions": [
+    {
+      "eol_date": "2030-10-31",
+      "extensions": null,
+      "latest_build_id": "3.14.11-7.1",
+      "latest_version": "3.14.11",
+      "recommended": true,
+      "series": "3.14",
+      "support_status": "active",
+      "targets": {
+        "linux-aarch64-glibc234": {
+          "artifact_path": "v1/python/3.14/linux-aarch64-glibc234/3.14.11-7.1/python-v3.14.11-linux-arm64.tar.zst",
+          "artifact_sha256": "a9bc5e002df0d73ec5122cf3462c6257ee52663bad420193fcfde43517e6b35d",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/python-runtimes-v3.14.11-stable-3/python-v3.14.11-linux-arm64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+",
+            "amzn-2023+"
+          ],
+          "manifest_path": "runtimes/v1/python/3.14/linux-aarch64-glibc234/3.14.11-7.1/runtime.json",
+          "manifest_sha256": "5933b04f698acf9dd3e0d67667412dfb3ab44421a144b6e1b32744a86eb36867",
+          "manifest_url": "https://get.epicutils.app/updates/stable/python/runtimes/v1/python/3.14/linux-aarch64-glibc234/3.14.11-7.1/runtime.json",
+          "size_bytes": 30250376
+        },
+        "linux-x86_64-glibc234": {
+          "artifact_path": "v1/python/3.14/linux-x86_64-glibc234/3.14.11-7.1/python-v3.14.11-linux-amd64.tar.zst",
+          "artifact_sha256": "5c417c3ce86df0818704e68de03bbc6ded8f2967e3287b4a0441b58bac25325b",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/python-runtimes-v3.14.11-stable-3/python-v3.14.11-linux-amd64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+",
+            "amzn-2023+"
+          ],
+          "manifest_path": "runtimes/v1/python/3.14/linux-x86_64-glibc234/3.14.11-7.1/runtime.json",
+          "manifest_sha256": "907fea489a1a5513a309ac3d335253b21f3475ffb270fbaa3675b194a9f1fee5",
+          "manifest_url": "https://get.epicutils.app/updates/stable/python/runtimes/v1/python/3.14/linux-x86_64-glibc234/3.14.11-7.1/runtime.json",
+          "size_bytes": 30449429
+        }
+      }
+    },
+    {
+      "eol_date": "2029-10-31",
+      "extensions": null,
+      "latest_build_id": "3.13.18-5.1",
+      "latest_version": "3.13.18",
+      "recommended": false,
+      "series": "3.13",
+      "support_status": "security_only",
+      "targets": {
+        "linux-aarch64-glibc234": {
+          "artifact_path": "v1/python/3.13/linux-aarch64-glibc234/3.13.18-5.1/python-v3.13.18-linux-arm64.tar.zst",
+          "artifact_sha256": "be1eeffbddb9f9b641fbd450cc7cf8227ad3140fb5abe58342cde1c79db95d8e",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/python-runtimes-v3.13.18-stable-1/python-v3.13.18-linux-arm64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+",
+            "amzn-2023+"
+          ],
+          "manifest_path": "runtimes/v1/python/3.13/linux-aarch64-glibc234/3.13.18-5.1/runtime.json",
+          "manifest_sha256": "2c75ab31ee10ced8de13f44d05492777b095a31b1f0c0b01777bcf380456865c",
+          "manifest_url": "https://get.epicutils.app/updates/stable/python/runtimes/v1/python/3.13/linux-aarch64-glibc234/3.13.18-5.1/runtime.json",
+          "size_bytes": 28109274
+        },
+        "linux-x86_64-glibc234": {
+          "artifact_path": "v1/python/3.13/linux-x86_64-glibc234/3.13.18-5.1/python-v3.13.18-linux-amd64.tar.zst",
+          "artifact_sha256": "33781738d01d986189c22c1d2aae2455867d6e46c44623f67155a144f9061ee8",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/python-runtimes-v3.13.18-stable-1/python-v3.13.18-linux-amd64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+",
+            "amzn-2023+"
+          ],
+          "manifest_path": "runtimes/v1/python/3.13/linux-x86_64-glibc234/3.13.18-5.1/runtime.json",
+          "manifest_sha256": "b5e7705bbbfdcace13314dc306b9942b9fb4db4d47f88f11b2243099e7f8e26a",
+          "manifest_url": "https://get.epicutils.app/updates/stable/python/runtimes/v1/python/3.13/linux-x86_64-glibc234/3.13.18-5.1/runtime.json",
+          "size_bytes": 28314485
+        }
+      }
+    }
+  ]
+}

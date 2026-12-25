@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # EpicPanel Node Agent Installer
-# Official URL: https://raw.githubusercontent.com/girivardhangv/epicpanel/main/get/agent.sh
+# Official URL: https://get.epicpanel.tech/get/agent.sh
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/girivardhangv/epicpanel/main/get/agent.sh | sudo bash -s -- \
+#   curl -fsSL https://get.epicpanel.tech/get/agent.sh | sudo bash -s -- \
 #     --url https://panel.example.com --token <registration-token> --yes
 #
 # Installs into /opt/epicpanel/agent/releases/<version>/epicpanel-agent with
@@ -14,8 +14,8 @@
 set -euo pipefail
 
 readonly EP_AGENT_INSTALLER_VERSION="1.0.0"
-readonly DEFAULT_INSTALL_BASE="https://raw.githubusercontent.com/girivardhangv/epicpanel/main/get"
-readonly DEFAULT_UPDATES_URL="https://raw.githubusercontent.com/girivardhangv/epicpanel/main/updates"
+readonly DEFAULT_INSTALL_BASE="https://get.epicpanel.tech/get"
+readonly DEFAULT_UPDATES_URL="https://get.epicpanel.tech/updates"
 readonly DEFAULT_RELEASE_BASE="https://github.com/girivardhangv/epicpanel/releases/download"
 readonly DEFAULT_CHANNEL="stable"
 
@@ -24,24 +24,24 @@ read -r -d '' EMBEDDED_RELEASE_KEYS_JSON <<'__EPICPANEL_KEYS__' || true
   "keys": [
     {
       "algorithm": "ed25519",
-      "fingerprint_sha256": "4ee96a05d2fb5088974f09cc78923d8346f6aa17416c078ec44870dbdce9f002",
+      "fingerprint_sha256": "2e69b58fcf7dc5c9e884d8992eda0ca6189717735487f3976fa778a9666379a3",
       "key_id": "ep-release-2026",
-      "not_after": "2028-12-24T16:33:11Z",
-      "not_before": "2026-12-25T16:33:11Z",
-      "public_key_base64": "iZhBKlbSIUwv+rhqE3Uk2sXCKukv54u0tzLdWmTGwqk=",
-      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAiZhBKlbSIUwv+rhqE3Uk2sXCKukv54u0tzLdWmTGwqk=\n-----END PUBLIC KEY-----\n",
+      "not_after": "2028-12-05T16:21:24Z",
+      "not_before": "2026-12-06T16:21:24Z",
+      "public_key_base64": "f4p3l1pUy2hp5lQIanBzD+eU16L4kBh+0gcTcPj0eFk=",
+      "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAf4p3l1pUy2hp5lQIanBzD+eU16L4kBh+0gcTcPj0eFk=\n-----END PUBLIC KEY-----\n",
       "status": "active"
     }
   ],
-  "revision": 1798216391,
+  "revision": 1796574084,
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-25T16:33:11Z",
-    "value": "4FBX5I6oXh19jeu72uZy+GeczNoMtxav2aRciw5njb/GgfA5qPJF23XbuUkUvnH838CXS3+LOonhMKX8hvBUDw=="
+    "signed_at": "2026-12-06T16:21:25Z",
+    "value": "tBvKPUY3rxagyHcXDwpj/f0H+1KuFAn8GCqiRF8a/BKVXWhSzj1PZHefKURdiZ411p16S5IQUAx7ui42wiPnAg=="
   },
-  "updated_at": "2026-12-25T16:33:11Z"
+  "updated_at": "2026-12-06T16:21:24Z"
 }
 __EPICPANEL_KEYS__
 
@@ -108,7 +108,7 @@ Options:
   --updates-url <url>           Override agent updates manifest base URL
   --release-base <url>          Override allowed binary release base URL
   --downloads-url <url>         Use self-hosted /downloads mirror (with --self-hosted)
-  --self-hosted                 Prefer self-hosted panel /downloads metadata instead of get.epicutils.app/updates
+  --self-hosted                 Prefer self-hosted panel /downloads metadata instead of get.epicpanel.tech/updates
   --runtime-mirror-url <url>    PHP runtime catalog URL (default: <updates-url>/<runtime-channel>)
   --listen <addr>               Agent HTTP listen address (default: 0.0.0.0:8081)
   --local-binary <path>         Install pre-staged agent ELF binary (offline/test use)
@@ -191,7 +191,7 @@ parse_args() {
     SELF_HOSTED_DOWNLOADS_URL="${SELF_HOSTED_DOWNLOADS_URL%/}"
     if [[ "${RUNTIME_MIRROR_EXPLICIT}" != true ]]; then
         case "${RUNTIME_MIRROR_URL}" in
-            "${UPDATES_URL}/stable"|"${UPDATES_URL}/beta"|"${UPDATES_URL}/dev"|https://raw.githubusercontent.com/girivardhangv/epicpanel/main/updates/stable|https://raw.githubusercontent.com/girivardhangv/epicpanel/main/updates/beta|https://raw.githubusercontent.com/girivardhangv/epicpanel/main/updates/dev)
+            "${UPDATES_URL}/stable"|"${UPDATES_URL}/beta"|"${UPDATES_URL}/dev"|https://get.epicpanel.tech/updates/stable|https://get.epicpanel.tech/updates/beta|https://get.epicpanel.tech/updates/dev)
                 RUNTIME_MIRROR_URL="${UPDATES_URL}/${RUNTIME_CHANNEL}"
                 ;;
         esac

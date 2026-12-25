@@ -1,0 +1,222 @@
+{
+  "artifact": {
+    "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+    "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+    "size": 14519274,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+  },
+  "build_metadata": {
+    "builder_image": "noarch-packager",
+    "compiler": "none",
+    "configure_flags": [],
+    "modules": [
+      "mysql",
+      "mariadb",
+      "signon"
+    ],
+    "source_sha256": "57881348297c4412f86c410547cf76b4d8a236574dd2c6b7d6a2beebe7fc44e3",
+    "source_url": "https://files.phpmyadmin.net/phpMyAdmin/5.2.3/phpMyAdmin-5.2.3-all-languages.tar.xz"
+  },
+  "channel": "stable",
+  "component": "phpmyadmin",
+  "expires_at": "2027-03-23T13:40:48Z",
+  "maximum_updater_protocol_version": 1,
+  "minimum_updater_protocol_version": 1,
+  "minimum_updater_version": "1.0.0",
+  "platforms": {
+    "amzn-2023-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "amzn-2023",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "amzn-2023-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "amzn-2023",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "debian-12-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "debian-12",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "debian-12-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "debian-12",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "debian-13-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "debian-13",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "debian-13-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "debian-13",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "rocky-10-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "rocky-10",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "rocky-10-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "rocky-10",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "rocky-9-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "rocky-9",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "rocky-9-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "rocky-9",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "ubuntu-22.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "ubuntu-22.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "ubuntu-24.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "ubuntu-24.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "ubuntu-26.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-26.04",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    },
+    "ubuntu-26.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-phpmyadmin-5.2.3-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-26.04",
+      "required_dependencies": [],
+      "sha256": "7fe3b67c89261c5824cf85e897ec965ce5fd973effb2ff9b2d15bf1db12198d8",
+      "size": 14519274,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/phpmyadmin-stable-v5.2.3-r2/epicpanel-phpmyadmin-5.2.3-noarch.tar.gz"
+    }
+  },
+  "product": "epicpanel-runtimes",
+  "published_at": "2026-12-23T13:40:48Z",
+  "release_id": "phpmyadmin-stable-v5.2.3-r2-51341828406001",
+  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/phpmyadmin-stable-v5.2.3-r2",
+  "required_configuration_schema_level": 1,
+  "required_database_migration_level": 0,
+  "required_dependencies": [],
+  "revision": 51341828406001,
+  "rollback_compatible": true,
+  "runtime_compatibility": {
+    "php": ">=7.2,<8.4"
+  },
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-23T13:40:48Z",
+    "value": "op98Jd+1gbiucUCs1picP/pDSAj/aUk4NH81hUUZKZ/OHBVJzV6e7mOS0aX3KZz0bX4bMWVjA58SlfP6aseKAw=="
+  },
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "supported_os": [
+    "amzn-2023",
+    "debian-12",
+    "debian-13",
+    "rocky-10",
+    "rocky-9",
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "ubuntu-26.04"
+  ],
+  "version": "5.2.3"
+}

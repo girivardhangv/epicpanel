@@ -1,0 +1,224 @@
+{
+  "artifact": {
+    "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+    "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+    "size": 310472,
+    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+  },
+  "build_metadata": {
+    "builder_image": "noarch-packager",
+    "compiler": "none",
+    "configure_flags": [],
+    "modules": [
+      "mysql",
+      "mariadb",
+      "postgresql",
+      "sqlite",
+      "sso-plugin"
+    ],
+    "source_sha256": "ce483970a327d069b1e07e979b1e5fe201f5ba831a6f133b16edb8e404fc8ee3",
+    "source_url": "https://github.com/vrana/adminer/releases/download/v6.3.2/adminer-6.3.2.php"
+  },
+  "channel": "stable",
+  "component": "adminer",
+  "expires_at": "2027-03-23T13:55:01Z",
+  "maximum_updater_protocol_version": 1,
+  "minimum_updater_protocol_version": 1,
+  "minimum_updater_version": "1.0.0",
+  "platforms": {
+    "amzn-2023-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "amzn-2023",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "amzn-2023-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "amzn-2023",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "debian-12-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "debian-12",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "debian-12-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "debian-12",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "debian-13-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "debian-13",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "debian-13-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "debian-13",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "rocky-10-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "rocky-10",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "rocky-10-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "rocky-10",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "rocky-9-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "rocky-9",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "rocky-9-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "rocky-9",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "ubuntu-22.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "ubuntu-22.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-22.04",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "ubuntu-24.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "ubuntu-24.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-24.04",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "ubuntu-26.04-amd64": {
+      "architecture": "amd64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-26.04",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    },
+    "ubuntu-26.04-arm64": {
+      "architecture": "arm64",
+      "filename": "epicpanel-adminer-6.3.2-noarch.tar.gz",
+      "libc_family": "glibc",
+      "os": "ubuntu-26.04",
+      "required_dependencies": [],
+      "sha256": "0f9e5dd99b86c4cab6cc868f5cfe84402b73d7413349480e0703cdd7199ec964",
+      "size": 310472,
+      "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/adminer-stable-v6.3.2-r2/epicpanel-adminer-6.3.2-noarch.tar.gz"
+    }
+  },
+  "product": "epicpanel-runtimes",
+  "published_at": "2026-12-23T13:55:01Z",
+  "release_id": "adminer-stable-v6.3.2-r2-51341835512001",
+  "release_notes": "https://github.com/girivardhangv/epicpanel-releases/releases/tag/adminer-stable-v6.3.2-r2",
+  "required_configuration_schema_level": 1,
+  "required_database_migration_level": 0,
+  "required_dependencies": [],
+  "revision": 51341835512001,
+  "rollback_compatible": true,
+  "runtime_compatibility": {
+    "php": ">=7.4"
+  },
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-23T13:55:01Z",
+    "value": "hDxOowg1Bzga6Or9Dr7QxR7Pe0GN24YzZk6r7G6oAEqDBkgan2bsKUFZUuRZhgm2RLTLzzMr+zA9vX2nYAruAg=="
+  },
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "supported_os": [
+    "amzn-2023",
+    "debian-12",
+    "debian-13",
+    "rocky-10",
+    "rocky-9",
+    "ubuntu-22.04",
+    "ubuntu-24.04",
+    "ubuntu-26.04"
+  ],
+  "version": "6.3.2"
+}

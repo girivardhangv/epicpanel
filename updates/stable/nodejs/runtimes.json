@@ -1,0 +1,143 @@
+{
+  "catalog_revision": 1798032507,
+  "channel": "stable",
+  "expires_at": "2027-03-23T13:28:27Z",
+  "generated_at": "2026-12-23T13:28:27Z",
+  "keys_url": "https://get.epicutils.app/updates/keys.json",
+  "product": "epicpanel-runtimes",
+  "provider": "github-releases",
+  "schema_version": 1,
+  "signature": {
+    "key_id": "ep-release-2026",
+    "algorithm": "ed25519",
+    "signed_at": "2026-12-23T13:28:27Z",
+    "value": "4bRq+jh936RxOfh122yhKdhEvv2VWZT6kEuG+eAiJh9VphCwoJOldElAYZMPhjerX82gpZVJv2iYLs9kVXctCQ=="
+  },
+  "versions": [
+    {
+      "eol_date": "2029-04-30",
+      "extensions": null,
+      "latest_build_id": "26.15.1-3.1",
+      "latest_version": "26.15.1",
+      "recommended": false,
+      "series": "26",
+      "support_status": "supported",
+      "targets": {
+        "linux-aarch64-glibc234": {
+          "artifact_path": "v1/nodejs/26/linux-aarch64-glibc234/26.15.1-3.1/nodejs-v26.15.1-linux-arm64.tar.zst",
+          "artifact_sha256": "99f4e9af7a1b70c28fe82eec65cf78b13018f4b51ca46ce93c676f87860e7889",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v26.15.1-stable-11/nodejs-v26.15.1-linux-arm64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+",
+            "amzn-2023+"
+          ],
+          "manifest_path": "runtimes/v1/nodejs/26/linux-aarch64-glibc234/26.15.1-3.1/runtime.json",
+          "manifest_sha256": "4098018a7d359cebd9f9e1de3de83d5ee954ceec751757824e152e6d4a252ba0",
+          "manifest_url": "https://get.epicutils.app/updates/stable/nodejs/runtimes/v1/nodejs/26/linux-aarch64-glibc234/26.15.1-3.1/runtime.json",
+          "size_bytes": 37246888
+        },
+        "linux-x86_64-glibc234": {
+          "artifact_path": "v1/nodejs/26/linux-x86_64-glibc234/26.15.1-3.1/nodejs-v26.15.1-linux-amd64.tar.zst",
+          "artifact_sha256": "f11dcdde1d819a338396d17565e83abff149e02724f10d9f19ad248c603b4bc6",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v26.15.1-stable-11/nodejs-v26.15.1-linux-amd64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+",
+            "amzn-2023+"
+          ],
+          "manifest_path": "runtimes/v1/nodejs/26/linux-x86_64-glibc234/26.15.1-3.1/runtime.json",
+          "manifest_sha256": "e30af770cad9cc4b0f48e24fe756993239d5e21d9c4d584871f5d5c48883fc58",
+          "manifest_url": "https://get.epicutils.app/updates/stable/nodejs/runtimes/v1/nodejs/26/linux-x86_64-glibc234/26.15.1-3.1/runtime.json",
+          "size_bytes": 37751640
+        }
+      }
+    },
+    {
+      "eol_date": "2028-04-30",
+      "extensions": null,
+      "latest_build_id": "24.22.3-5.1",
+      "latest_version": "24.22.3",
+      "recommended": true,
+      "series": "24",
+      "support_status": "supported",
+      "targets": {
+        "linux-aarch64-glibc234": {
+          "artifact_path": "v1/nodejs/24/linux-aarch64-glibc234/24.22.3-5.1/nodejs-v24.22.3-linux-arm64.tar.zst",
+          "artifact_sha256": "e44a2efa86895bfd8a1c5e315ecc1c18d3414a64021711a5ce115089f581db77",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v24.22.3-stable-10/nodejs-v24.22.3-linux-arm64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+"
+          ],
+          "manifest_path": "runtimes/v1/nodejs/24/linux-aarch64-glibc234/24.22.3-5.1/runtime.json",
+          "manifest_sha256": "c8c96fcc55fc3fd27f34b797f59494d3bd7726a5aa97d2ac52f298dcc7731d50",
+          "manifest_url": "https://get.epicutils.app/updates/stable/nodejs/runtimes/v1/nodejs/24/linux-aarch64-glibc234/24.22.3-5.1/runtime.json",
+          "size_bytes": 34590275
+        },
+        "linux-x86_64-glibc234": {
+          "artifact_path": "v1/nodejs/24/linux-x86_64-glibc234/24.22.3-5.1/nodejs-v24.22.3-linux-amd64.tar.zst",
+          "artifact_sha256": "8701dfc95694f90c4ea565ea97ba2e215596c96ba4257eb55109b2f25298ec39",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v24.22.3-stable-10/nodejs-v24.22.3-linux-amd64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+"
+          ],
+          "manifest_path": "runtimes/v1/nodejs/24/linux-x86_64-glibc234/24.22.3-5.1/runtime.json",
+          "manifest_sha256": "1e5a471e9cb1ef9fdacba0d71b4bd505a14924bdefde8413b7f526db09ad9f24",
+          "manifest_url": "https://get.epicutils.app/updates/stable/nodejs/runtimes/v1/nodejs/24/linux-x86_64-glibc234/24.22.3-5.1/runtime.json",
+          "size_bytes": 34529340
+        }
+      }
+    },
+    {
+      "eol_date": "2027-04-30",
+      "extensions": null,
+      "latest_build_id": "22.23.5-4.1",
+      "latest_version": "22.23.5",
+      "recommended": false,
+      "series": "22",
+      "support_status": "supported",
+      "targets": {
+        "linux-aarch64-glibc234": {
+          "artifact_path": "v1/nodejs/22/linux-aarch64-glibc234/22.23.5-4.1/nodejs-v22.23.5-linux-arm64.tar.zst",
+          "artifact_sha256": "374e04418ab8faaf434b81f91ca104aea9b16074591ea87dc8852465adc6b803",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v22.23.5-stable-4/nodejs-v22.23.5-linux-arm64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+"
+          ],
+          "manifest_path": "runtimes/v1/nodejs/22/linux-aarch64-glibc234/22.23.5-4.1/runtime.json",
+          "manifest_sha256": "93e1906af9edddc9dd6f6f293b6bd278fd2b72c678688c9ed81a8a7fc1f141c6",
+          "manifest_url": "https://get.epicutils.app/updates/stable/nodejs/runtimes/v1/nodejs/22/linux-aarch64-glibc234/22.23.5-4.1/runtime.json",
+          "size_bytes": 34017994
+        },
+        "linux-x86_64-glibc234": {
+          "artifact_path": "v1/nodejs/22/linux-x86_64-glibc234/22.23.5-4.1/nodejs-v22.23.5-linux-amd64.tar.zst",
+          "artifact_sha256": "9648a6707dcfdd355ec886af53792e25b4a8bc3e27068306460ff9597f986e39",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v22.23.5-stable-4/nodejs-v22.23.5-linux-amd64.tar.zst",
+          "distro_compatibility": [
+            "ubuntu-22.04+",
+            "debian-12+",
+            "rocky-9+",
+            "almalinux-9+"
+          ],
+          "manifest_path": "runtimes/v1/nodejs/22/linux-x86_64-glibc234/22.23.5-4.1/runtime.json",
+          "manifest_sha256": "c08952b5c49543bb1ffbdd3c839e2e8fdce9d78d2969af8563670adf985cc0c4",
+          "manifest_url": "https://get.epicutils.app/updates/stable/nodejs/runtimes/v1/nodejs/22/linux-x86_64-glibc234/22.23.5-4.1/runtime.json",
+          "size_bytes": 33918170
+        }
+      }
+    }
+  ]
+}

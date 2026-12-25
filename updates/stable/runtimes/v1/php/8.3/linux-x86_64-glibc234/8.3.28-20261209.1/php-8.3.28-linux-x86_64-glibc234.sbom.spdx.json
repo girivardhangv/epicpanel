@@ -1,0 +1,18 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "epicpanel-php-8.3.28-linux-x86_64-glibc234",
+  "creationInfo": {
+    "created": "2026-12-09T05:48:16Z",
+    "creators": ["Tool: epicpanel-php-builder"]
+  },
+  "packages": [
+    {
+      "name": "php",
+      "versionInfo": "8.3.28",
+      "downloadLocation": "https://www.php.net/distributions/php-8.3.28.tar.xz",
+      "checksums": [{"algorithm": "SHA256", "checksumValue": "25e3860f30198a386242891c0bf9e2955931f7b666b96c3e3103d36a2a322326"}]
+    }
+  ]
+}

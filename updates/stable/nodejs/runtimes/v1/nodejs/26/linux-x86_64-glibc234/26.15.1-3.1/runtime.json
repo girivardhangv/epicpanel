@@ -13,7 +13,7 @@
     "path": "v1/nodejs/26/linux-x86_64-glibc234/26.15.1-3.1/nodejs-v26.15.1-linux-amd64.tar.zst",
     "sha256": "f11dcdde1d819a338396d17565e83abff149e02724f10d9f19ad248c603b4bc6",
     "size_bytes": 37751640,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v26.15.1-stable-11/nodejs-v26.15.1-linux-amd64.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/nodejs-runtimes-v26.15.1-stable-11/nodejs-v26.15.1-linux-amd64.tar.zst"
   },
   "build_id": "26.15.1-3.1",
   "build_metadata": {
@@ -76,8 +76,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-23T13:28:25Z",
-    "value": "20aWWW3vJhxQwVgynzYN5ofbo95xoLzwU1N3baJ7ymK5/Xsi677U4ymIN78Wl4LeBijUQLNHMEruMMHth47cDg=="
+    "signed_at": "2026-12-25T18:34:31Z",
+    "value": "9/eSHYu/qf3ib3sg5VhusEEzJUI1at5p9VDZnTZ8Zl7Ulf+PFxz9G+MMvO8MqGGp5Ebnu2rL50D2Wo2eD01ECg=="
   },
   "target": "linux-x86_64-glibc234"
 }

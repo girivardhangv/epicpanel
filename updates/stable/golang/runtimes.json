@@ -1,17 +1,17 @@
 {
-  "catalog_revision": 1798034020,
+  "catalog_revision": 1798223672,
   "channel": "stable",
-  "expires_at": "2027-03-23T13:53:40Z",
-  "generated_at": "2026-12-23T13:53:40Z",
-  "keys_url": "https://get.epicutils.app/updates/keys.json",
+  "expires_at": "2027-03-25T18:34:32Z",
+  "generated_at": "2026-12-25T18:34:32Z",
+  "keys_url": "https://get.epicpanel.tech/updates/keys.json",
   "product": "epicpanel-runtimes",
   "provider": "github-releases",
   "schema_version": 1,
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-23T13:53:40Z",
-    "value": "o+sHePXK3waZ+P2F+cJvdu325xT6J3uS+oDAIMPla+KnvhJVaIVqU/S2xLHe/HkqyeX6IkCuxziaS4xw0JTcCA=="
+    "signed_at": "2026-12-25T18:34:32Z",
+    "value": "rKz5dWGV2xfd+wkURYr0kMh/rMD65aErLxGViD0UT6ZTOTIq/A8Ao6F4/7GHVpshQTGlbx6OmN9rfLejevmxAg=="
   },
   "versions": [
     {
@@ -26,7 +26,7 @@
         "linux-aarch64-glibc234": {
           "artifact_path": "v1/golang/1.27/linux-aarch64-glibc234/1.27.5-6.1/golang-v1.27.5-linux-arm64.tar.zst",
           "artifact_sha256": "f791abae4b2067edccc880bd5e2f43dd97a019a0e9bccc553c7830a207aaf285",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/golang-runtimes-v1.27.5-stable-3/golang-v1.27.5-linux-arm64.tar.zst",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel/releases/download/golang-runtimes-v1.27.5-stable-3/golang-v1.27.5-linux-arm64.tar.zst",
           "distro_compatibility": [
             "ubuntu-22.04+",
             "debian-12+",
@@ -35,14 +35,14 @@
             "amzn-2023+"
           ],
           "manifest_path": "runtimes/v1/golang/1.27/linux-aarch64-glibc234/1.27.5-6.1/runtime.json",
-          "manifest_sha256": "cff1b9e17e9a48be420040c7089fa0195eafeb81d8d749133df2e5bb5559b584",
-          "manifest_url": "https://get.epicutils.app/updates/stable/golang/runtimes/v1/golang/1.27/linux-aarch64-glibc234/1.27.5-6.1/runtime.json",
+          "manifest_sha256": "1516010738a00c5656f6a9fce503a46565d63d9da9858ab291ca49ae3fa214db",
+          "manifest_url": "https://get.epicpanel.tech/updates/stable/golang/runtimes/v1/golang/1.27/linux-aarch64-glibc234/1.27.5-6.1/runtime.json",
           "size_bytes": 47505802
         },
         "linux-x86_64-glibc234": {
           "artifact_path": "v1/golang/1.27/linux-x86_64-glibc234/1.27.5-6.1/golang-v1.27.5-linux-amd64.tar.zst",
           "artifact_sha256": "191d30813ff9266ae9ea4e411958464cde952edf1803f8b54e16fe6d255dbe8d",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/golang-runtimes-v1.27.5-stable-3/golang-v1.27.5-linux-amd64.tar.zst",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel/releases/download/golang-runtimes-v1.27.5-stable-3/golang-v1.27.5-linux-amd64.tar.zst",
           "distro_compatibility": [
             "ubuntu-22.04+",
             "debian-12+",
@@ -51,8 +51,8 @@
             "amzn-2023+"
           ],
           "manifest_path": "runtimes/v1/golang/1.27/linux-x86_64-glibc234/1.27.5-6.1/runtime.json",
-          "manifest_sha256": "a9c76992d06fe1c29f5708930859139213869aac99752c2e05f019dac86a2764",
-          "manifest_url": "https://get.epicutils.app/updates/stable/golang/runtimes/v1/golang/1.27/linux-x86_64-glibc234/1.27.5-6.1/runtime.json",
+          "manifest_sha256": "992ccb08c73a284e8e5ae29dc93255ff81e6643942a14b1477349e0dd443eb48",
+          "manifest_url": "https://get.epicpanel.tech/updates/stable/golang/runtimes/v1/golang/1.27/linux-x86_64-glibc234/1.27.5-6.1/runtime.json",
           "size_bytes": 50665366
         }
       }
@@ -69,7 +69,7 @@
         "linux-aarch64-glibc234": {
           "artifact_path": "v1/golang/1.26/linux-aarch64-glibc234/1.26.12-4.1/golang-v1.26.12-linux-arm64.tar.zst",
           "artifact_sha256": "fe1283fbd6cc26b4e327b0fbf5e5a514b93c20cdb9b862f7a12880bffcff283f",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/golang-runtimes-v1.26.12-stable-1/golang-v1.26.12-linux-arm64.tar.zst",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel/releases/download/golang-runtimes-v1.26.12-stable-1/golang-v1.26.12-linux-arm64.tar.zst",
           "distro_compatibility": [
             "ubuntu-22.04+",
             "debian-12+",
@@ -78,14 +78,14 @@
             "amzn-2023+"
           ],
           "manifest_path": "runtimes/v1/golang/1.26/linux-aarch64-glibc234/1.26.12-4.1/runtime.json",
-          "manifest_sha256": "ce5af383ebfc496099c1271121af2cae4b8defc3f3a6ba6214bd7dc66360cd31",
-          "manifest_url": "https://get.epicutils.app/updates/stable/golang/runtimes/v1/golang/1.26/linux-aarch64-glibc234/1.26.12-4.1/runtime.json",
+          "manifest_sha256": "d007832c13853fe99f87e696cc07c3f6064cf3a3714ce77486cbf9f81ae08212",
+          "manifest_url": "https://get.epicpanel.tech/updates/stable/golang/runtimes/v1/golang/1.26/linux-aarch64-glibc234/1.26.12-4.1/runtime.json",
           "size_bytes": 43940719
         },
         "linux-x86_64-glibc234": {
           "artifact_path": "v1/golang/1.26/linux-x86_64-glibc234/1.26.12-4.1/golang-v1.26.12-linux-amd64.tar.zst",
           "artifact_sha256": "bd2aff13133354f2f10e6de608ef92b4e22bccf71502c3fe53f91172e7a9bfbb",
-          "artifact_url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/golang-runtimes-v1.26.12-stable-1/golang-v1.26.12-linux-amd64.tar.zst",
+          "artifact_url": "https://github.com/girivardhangv/epicpanel/releases/download/golang-runtimes-v1.26.12-stable-1/golang-v1.26.12-linux-amd64.tar.zst",
           "distro_compatibility": [
             "ubuntu-22.04+",
             "debian-12+",
@@ -94,8 +94,8 @@
             "amzn-2023+"
           ],
           "manifest_path": "runtimes/v1/golang/1.26/linux-x86_64-glibc234/1.26.12-4.1/runtime.json",
-          "manifest_sha256": "5e9930513523867a61ec0748e25ad3429ab694ca2473cb4658a6ab766a890db9",
-          "manifest_url": "https://get.epicutils.app/updates/stable/golang/runtimes/v1/golang/1.26/linux-x86_64-glibc234/1.26.12-4.1/runtime.json",
+          "manifest_sha256": "39613e7a7794a0dfd077d5827b8e5f1962901d6cafafdfa4266f7cc73971be83",
+          "manifest_url": "https://get.epicpanel.tech/updates/stable/golang/runtimes/v1/golang/1.26/linux-x86_64-glibc234/1.26.12-4.1/runtime.json",
           "size_bytes": 46519705
         }
       }

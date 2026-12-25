@@ -13,7 +13,7 @@
     "path": "v1/python/3.13/linux-x86_64-glibc234/3.13.18-5.1/python-v3.13.18-linux-amd64.tar.zst",
     "sha256": "33781738d01d986189c22c1d2aae2455867d6e46c44623f67155a144f9061ee8",
     "size_bytes": 28314485,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/python-runtimes-v3.13.18-stable-1/python-v3.13.18-linux-amd64.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/python-runtimes-v3.13.18-stable-1/python-v3.13.18-linux-amd64.tar.zst"
   },
   "build_id": "3.13.18-5.1",
   "build_metadata": {
@@ -131,8 +131,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-16T06:11:03Z",
-    "value": "wGzQ+gPtYUTLx7MTDqZohKxSKiX8zMA9yJi77yTxWlQR8ECWCzy9UhQ1T5chnRNuPORQFA5gzPVKO9Bhrr/iBw=="
+    "signed_at": "2026-12-25T18:34:31Z",
+    "value": "Oy3Uh2nEJ2LreTYbwfdZpqkp7okDhB3DgZQFI1T358SdEJ+4p+rSO0yWrd4Z2oAvbYYGujZcP6szhrNm9ECWDg=="
   },
   "target": "linux-x86_64-glibc234"
 }

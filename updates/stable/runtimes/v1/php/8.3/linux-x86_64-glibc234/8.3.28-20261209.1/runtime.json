@@ -16,7 +16,7 @@
     "path": "v1/php/8.3/linux-x86_64-glibc234/8.3.28-20261209.1/php-8.3.28-linux-x86_64-glibc234.tar.zst",
     "sha256": "93e9ecf900750be06c2aad0c85e6daa44361b7e76108686391bf3471cb22a81d",
     "size_bytes": 32505172,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.09-11/php-8.3.28-linux-x86_64-glibc234.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/php-runtimes-2026.12.09-11/php-8.3.28-linux-x86_64-glibc234.tar.zst"
   },
   "build_id": "8.3.28-20261209.1",
   "build_metadata": {
@@ -273,8 +273,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-09T05:56:32Z",
-    "value": "ULdyZNnVz+alKe3uZDDWdpCTtzX9ITXNOrfx2ArASRsWt4RRoKOI2Ga7ixEs9aDTHOM4eOblQD1RNIlPadHRBg=="
+    "signed_at": "2026-12-25T18:34:32Z",
+    "value": "wvJsrPPCNGELgyWMupDiPISqfzFUaNLgZqoVPIZPJtQmcjbzue0GYIjhYoSTq09oCxDyM7S8snoB83LF7sosAA=="
   },
   "target": "linux-x86_64-glibc234"
 }

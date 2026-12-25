@@ -16,7 +16,7 @@
     "path": "v1/php/8.4/linux-x86_64-musl12/8.4.15-20261207.1/php-8.4.15-linux-x86_64-musl12.tar.zst",
     "sha256": "c0abd28c175dee211c20ab4e367a6931568b2b16a146390bdfeaae5930e66d3d",
     "size_bytes": 17270504,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.07-9/php-8.4.15-linux-x86_64-musl12.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/php-runtimes-2026.12.07-9/php-8.4.15-linux-x86_64-musl12.tar.zst"
   },
   "build_id": "8.4.15-20261207.1",
   "build_metadata": {
@@ -256,8 +256,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-07T14:43:38Z",
-    "value": "C51Kfix6gMyF4HQwoRZqC8acuOPBoTstfcn59wGWbdXyULnUB6G7No4B7tp0iWzCepIJnx7JYSo7WyBnAjEyDQ=="
+    "signed_at": "2026-12-25T18:34:32Z",
+    "value": "EvsDRR5EpUCstF03C5WIqghurrly8rYCSoHeTROb6iCjm9v7BaLE0fTYyBiNv3946RDlneiOVOvmHz90W4l8Bw=="
   },
   "target": "linux-x86_64-musl12"
 }

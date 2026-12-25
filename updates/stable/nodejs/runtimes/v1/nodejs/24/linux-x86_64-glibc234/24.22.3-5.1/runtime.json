@@ -13,7 +13,7 @@
     "path": "v1/nodejs/24/linux-x86_64-glibc234/24.22.3-5.1/nodejs-v24.22.3-linux-amd64.tar.zst",
     "sha256": "8701dfc95694f90c4ea565ea97ba2e215596c96ba4257eb55109b2f25298ec39",
     "size_bytes": 34529340,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v24.22.3-stable-10/nodejs-v24.22.3-linux-amd64.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/nodejs-runtimes-v24.22.3-stable-10/nodejs-v24.22.3-linux-amd64.tar.zst"
   },
   "build_id": "24.22.3-5.1",
   "build_metadata": {
@@ -75,8 +75,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-13T15:47:28Z",
-    "value": "vPtUIuE88/JPgr3jNCNfCbJ0Mz+QviRFDeL2O60Eij5JdjD9kv8lkG2p2iT1PE9on8MzgouauLmkitl945EwDA=="
+    "signed_at": "2026-12-25T18:34:31Z",
+    "value": "1suu07QAVYfVkeKQEPAsSaksPEMP8D7KFhxkk64TK95CIswAJEuxtMdpwBeq2NWljcwDYcCgPeZteSob3ItoBQ=="
   },
   "target": "linux-x86_64-glibc234"
 }

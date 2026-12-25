@@ -16,7 +16,7 @@
     "path": "v1/php/8.5/linux-aarch64-glibc234/8.5.1-20261209.1/php-8.5.1-linux-aarch64-glibc234.tar.zst",
     "sha256": "56d81dcfdb83f347fa55889872b3eece8c7e20f5e1e3d18822ec67cb7b6c903e",
     "size_bytes": 34165306,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.09-11/php-8.5.1-linux-aarch64-glibc234.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/php-runtimes-2026.12.09-11/php-8.5.1-linux-aarch64-glibc234.tar.zst"
   },
   "build_id": "8.5.1-20261209.1",
   "build_metadata": {
@@ -277,8 +277,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-09T05:56:32Z",
-    "value": "T7JFbuTVMR8cHElo3YyT+JtD5Y/8jKiYSjYfrqsb+swVgBTVI141zlz5Z+ml6Etw3HpxmMwXjp3MZ1+Wy2kbDg=="
+    "signed_at": "2026-12-25T18:34:32Z",
+    "value": "n04eo/TSfKcgADKxklZvXZokEZlaPoBtVxQ5UTNsg3l5WJJtSYWK5Mn4Etp43X36rtukbseLou94Rm4r6O3DCw=="
   },
   "target": "linux-aarch64-glibc234"
 }

@@ -11,7 +11,7 @@
     "path": "v1/golang/1.27/linux-x86_64-glibc234/1.27.5-6.1/golang-v1.27.5-linux-amd64.tar.zst",
     "sha256": "191d30813ff9266ae9ea4e411958464cde952edf1803f8b54e16fe6d255dbe8d",
     "size_bytes": 50665366,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/golang-runtimes-v1.27.5-stable-3/golang-v1.27.5-linux-amd64.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/golang-runtimes-v1.27.5-stable-3/golang-v1.27.5-linux-amd64.tar.zst"
   },
   "build_id": "1.27.5-6.1",
   "build_metadata": {
@@ -47,8 +47,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-23T13:53:37Z",
-    "value": "iefW7sfu/eCZq1Y1ImSl3RdEGz6G+YaxeWOXCqU12xRkexWkoh8q/ZmofDyG0sIpuF6hwDOa6vLEwlsSrIYiDA=="
+    "signed_at": "2026-12-25T18:34:31Z",
+    "value": "g13bzfsn9/EeCvghzaUfZWruewLYjXd6vOF2f7sxCGmtEjyrzd66Z9DSP2Q+UNWTuhe1D3Bhvt+1FqcOYFMgAA=="
   },
   "target": "linux-x86_64-glibc234"
 }

@@ -13,7 +13,7 @@
     "path": "v1/nodejs/22/linux-x86_64-glibc234/22.23.5-4.1/nodejs-v22.23.5-linux-amd64.tar.zst",
     "sha256": "9648a6707dcfdd355ec886af53792e25b4a8bc3e27068306460ff9597f986e39",
     "size_bytes": 33918170,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/nodejs-runtimes-v22.23.5-stable-4/nodejs-v22.23.5-linux-amd64.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/nodejs-runtimes-v22.23.5-stable-4/nodejs-v22.23.5-linux-amd64.tar.zst"
   },
   "build_id": "22.23.5-4.1",
   "build_metadata": {
@@ -75,8 +75,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-12T19:44:01Z",
-    "value": "sozNS7fvJdsU+YCNucYAaou0GzDdQBp6mPSLYC0GslQQSTV6QSyd7MehReW4k9FTfYYlJvhuBqi260890ntwBQ=="
+    "signed_at": "2026-12-25T18:34:31Z",
+    "value": "BIFErCmyqM+IHQ5XF8KlKQWLKoRLZpET4YTIVflLKs5cUHxZIDkXOS/7RCIN7mzXfbtIHBj0syVrIWzXgwHcDA=="
   },
   "target": "linux-x86_64-glibc234"
 }

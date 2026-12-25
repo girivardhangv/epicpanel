@@ -13,7 +13,7 @@
     "path": "v1/python/3.14/linux-aarch64-glibc234/3.14.11-7.1/python-v3.14.11-linux-arm64.tar.zst",
     "sha256": "a9bc5e002df0d73ec5122cf3462c6257ee52663bad420193fcfde43517e6b35d",
     "size_bytes": 30250376,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/python-runtimes-v3.14.11-stable-3/python-v3.14.11-linux-arm64.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/python-runtimes-v3.14.11-stable-3/python-v3.14.11-linux-arm64.tar.zst"
   },
   "build_id": "3.14.11-7.1",
   "build_metadata": {
@@ -135,8 +135,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-23T13:51:14Z",
-    "value": "qoOJmanINbTZp/DBfIVdN2V63KaMO+Jjg5wl9c2FlUwtH0gXNdFIIQoKs5HM6bkXoFs64yluLM1aqyGbgyA+DQ=="
+    "signed_at": "2026-12-25T18:34:31Z",
+    "value": "DtbnDJYrDKBJfQL/PHCP1owjEZ5DSfyXq1XQXPT4IG25yZ6G9yRRctAa9lKG1MVDJu4+11SKwMX7o6hliMP6Aw=="
   },
   "target": "linux-aarch64-glibc234"
 }

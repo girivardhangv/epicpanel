@@ -16,7 +16,7 @@
     "path": "v1/php/8.2/linux-aarch64-glibc234/8.2.27-20261209.1/php-8.2.27-linux-aarch64-glibc234.tar.zst",
     "sha256": "a497c0ea8e2c30b96f9c837c21513c0489127e6bba11a6cd3c4a172a62c56693",
     "size_bytes": 31843792,
-    "url": "https://github.com/girivardhangv/epicpanel-releases/releases/download/php-runtimes-2026.12.09-11/php-8.2.27-linux-aarch64-glibc234.tar.zst"
+    "url": "https://github.com/girivardhangv/epicpanel/releases/download/php-runtimes-2026.12.09-11/php-8.2.27-linux-aarch64-glibc234.tar.zst"
   },
   "build_id": "8.2.27-20261209.1",
   "build_metadata": {
@@ -273,8 +273,8 @@
   "signature": {
     "key_id": "ep-release-2026",
     "algorithm": "ed25519",
-    "signed_at": "2026-12-09T05:56:32Z",
-    "value": "ubAo0Wm6a7ijEruiv89M6cBTnFxv1CcxxZVjG7jRF60k5voeF6sSY0KdkPJdTz2S+pDlthBWNZY/v+BWMM25AA=="
+    "signed_at": "2026-12-25T18:34:31Z",
+    "value": "JYnfaya/j1DydR5KaMFFo5jkmqiw+wvt8GCKIhIW2RFPmHR3fX/yCCKvv848jHpywcOgYQyeAmGopS6fbSFGDQ=="
   },
   "target": "linux-aarch64-glibc234"
 }

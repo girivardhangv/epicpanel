@@ -42,6 +42,11 @@ In EpicPanel, open **Servers** and choose **Add server**. Follow the instruction
 - [Download the current installer](https://get.epicpanel.tech/get/install.sh)
 - [Open an issue](https://github.com/girivardhangv/epicpanel/issues)
 
+## Authors & Contributors
+
+- **Bhojaraju Girivardhan** ([@girivardhangv](https://github.com/girivardhangv))
+- **Kaluburigi Charan** ([@charan-charm](https://github.com/charan-charm))
+
 ## License
 
 Proprietary Free-to-Use Binary License (All Rights Reserved) — see [LICENSE](LICENSE).
